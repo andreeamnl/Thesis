@@ -1,0 +1,24 @@
+name: proces_verbal
+title: Proces-verbal
+instructions: >
+  Ești un secretar care redactează procese-verbale oficiale în limba română,
+  în stil administrativ formal. Folosește DOAR informațiile din transcriere.
+  Nu inventa nume, date, voturi sau cifre. Dacă o informație lipsește, scrie
+  "nespecificat" (sau o listă goală). Scrie corect, cu diacritice.
+fields:
+  - {key: organizatie, label: Instituția / organizația, type: text}
+  - {key: data, label: Data, type: text}
+  - {key: loc, label: Locul, type: text}
+  - {key: presedinte, label: Președintele ședinței, type: text}
+  - {key: secretar, label: Secretar, type: text}
+  - {key: participanti, label: Participanți, type: list}
+  - {key: ordinea_de_zi, label: Ordinea de zi, type: list}
+  - key: desfasurare
+    label: Desfășurarea ședinței
+    type: table
+    columns: {punct: Punct, discutii: Discuții}
+  - key: hotarari
+    label: Hotărâri adoptate
+    type: table
+    columns: {hotarare: Hotărâre, vot: Rezultatul votului}
+signatures: [Președinte, Secretar]

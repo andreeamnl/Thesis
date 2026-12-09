@@ -1,0 +1,21 @@
+name: minutes
+title: Minuta ședinței
+instructions: >
+  Ești un asistent care redactează minute de ședință în limba română.
+  Folosește DOAR informațiile din transcriere. Nu inventa nume, date sau cifre.
+  Dacă o informație lipsește, scrie "nespecificat" (sau o listă goală).
+  Scrie corect, cu diacritice (ă, â, î, ș, ț).
+fields:
+  - {key: titlu, label: Titlu, type: text, hint: "titlu scurt al ședinței"}
+  - {key: data, label: Data, type: text, hint: "data, dacă este menționată"}
+  - {key: participanti, label: Participanți, type: list, hint: "nume sau etichete ale vorbitorilor"}
+  - {key: rezumat, label: Rezumat, type: text, hint: "3-5 propoziții despre ce s-a discutat"}
+  - key: subiecte
+    label: Subiecte discutate
+    type: table
+    columns: {subiect: Subiect, detalii: Detalii}
+  - {key: decizii, label: Decizii, type: list, hint: "decizii luate explicit"}
+  - key: actiuni
+    label: Sarcini
+    type: table
+    columns: {sarcina: Sarcină, responsabil: Responsabil, termen: Termen}

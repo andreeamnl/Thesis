@@ -1,0 +1,23 @@
+[project]
+name = "meetdoc"
+version = "0.1.0"
+description = "Offline meeting audio to Romanian minutes (DOCX)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jiwer>=4.0.0",
+    "mlx-whisper>=0.4.3",
+    "ollama>=0.6.5",
+    "pyannote-audio>=4",
+    "python-docx>=1.2.0",
+    "pyyaml>=6.0.4",
+    "silero-vad>=6.3",
+    "soundfile>=0.14.0",
+]
+
+[project.scripts]
+meetdoc = "meetdoc.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
