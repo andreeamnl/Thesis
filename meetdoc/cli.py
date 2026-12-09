@@ -28,6 +28,9 @@ def run(args):
     from .templates import load_template
 
     audio_path = Path(args.audio)
+    if not audio_path.is_file():
+        raise SystemExit(f"File not found: {audio_path}\nGive the path to a real recording, "
+                         "e.g. uv run meetdoc data/test_mix.wav")
     work = Path(args.workdir) / audio_path.stem
     work.mkdir(parents=True, exist_ok=True)
     tpl = load_template(args.template)
