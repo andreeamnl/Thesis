@@ -48,3 +48,13 @@ uv run python scripts/make_fleurs_mix.py data/fleurs_ro --n 8   # multi-voice cl
 uv run meetdoc data/test_mix.wav
 uv run python scripts/score_asr.py runs/test_mix/transcript.json data/test_mix.ref.json
 ```
+
+## First results (MacBook Air M1, 8 GB, 105 s FLEURS test mix)
+
+| Stage | Time | Notes |
+|---|---|---|
+| VAD + Whisper turbo | ~40 s | WER 2.5%, CER 0.6% |
+| pyannote (CPU) | ~150 s | `--device mps` crashes on this setup; CPU is slow (~1.4× real time) |
+| gemma3 4B fill | ~200 s | valid JSON; invented 2 "tasks" not in the audio |
+
+Peak memory about 1.6 GB for the Python process (Ollama runs separately and unloads after use).
