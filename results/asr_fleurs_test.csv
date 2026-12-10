@@ -1,0 +1,7 @@
+setup,model,language,prompt,clips,audio_min,wer,cer,wer_nodiac,rtf,peak_gb,lang_ro
+small,whisper-small-mlx,ro,no,883,151.7,34.39,9.88,30.22,0.113,1.15,100.0
+medium,whisper-medium-mlx,ro,no,883,151.7,24.45,6.8,16.57,0.207,2.08,100.0
+large-v3,whisper-large-v3-mlx,ro,no,883,151.7,9.46,2.98,8.19,0.396,3.37,100.0
+turbo,whisper-large-v3-turbo,ro,no,883,151.7,10.94,3.35,9.1,0.246,2.0,100.0
+turbo-auto,whisper-large-v3-turbo,auto,no,883,151.7,11.0,3.42,9.17,0.369,2.0,99.9
+turbo-prompt,whisper-large-v3-turbo,ro,yes,883,151.7,9.36,2.99,9.02,0.235,2.0,100.0
