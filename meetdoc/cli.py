@@ -69,8 +69,22 @@ def run(args):
     (work / "transcript.txt").write_text(text, encoding="utf-8")
 
     print(f"[3/4] Filling '{tpl['name']}' with {args.llm}")
-    data = _cached(work / f"{tpl['name']}.{args.llm.replace(':', '_')}.json", args.force,
-                   lambda: llm.fill_template(tpl, text, model=args.llm, num_ctx=args.ctx))
+    stem = f"{tpl['name']}.{args.llm.replace(':', '_')}"
+    raw = _cached(work / f"{stem}.raw.json", args.force,
+                  lambda: llm.fill_template(tpl, text, model=args.llm, num_ctx=args.ctx))
+
+    print("  checking every item against the transcript")
+    from .grounding import ground, summary
+    t = time.time()
+    data, report = ground(tpl, raw, text, llm_model=None if args.no_verify else args.llm)
+    (work / f"{stem}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (work / f"{stem}.grounding.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),
+                                                 encoding="utf-8")
+    print(f"  {summary(report)} ({time.time() - t:.0f}s)")
+    for d in report["dropped"]:
+        print(f"    dropped {d['field']}: {d['item'][:70]!r} ({d['reason'][:80]})")
+    for c in report["cleared"]:
+        print(f"    cleared {c['field']}: {c['value'][:70]!r}")
 
     print("[4/4] Word export")
     from .export import to_docx
@@ -85,7 +99,7 @@ def main():
 
     p = argparse.ArgumentParser(prog="meetdoc", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("audio", help="meeting recording (wav, flac, mp3, ogg; m4a needs ffmpeg)")
+    p.add_argument("audio", help="meeting recording (wav, flac, mp3, ogg, m4a, mp4...)")
     p.add_argument("-t", "--template", default="minutes", help=f"one of {list_templates()} or a .yaml path")
     p.add_argument("-o", "--out", help="output .docx (default: in the work folder)")
     p.add_argument("--workdir", default="runs")
@@ -97,6 +111,8 @@ def main():
     p.add_argument("--speakers", type=int, help="number of speakers, if known")
     p.add_argument("--device", default="cpu", help="diarization device: cpu or mps")
     p.add_argument("--no-diarize", action="store_true")
+    p.add_argument("--no-verify", action="store_true",
+                   help="skip the second LLM pass that checks tasks/decisions (quote check still runs)")
     p.add_argument("--no-transcript", action="store_true", help="don't append transcript to DOCX")
     p.add_argument("--force", action="store_true", help="redo all stages")
     run(p.parse_args())

@@ -2,20 +2,37 @@ name: minutes
 title: Minuta ședinței
 instructions: >
   Ești un asistent care redactează minute de ședință în limba română.
-  Folosește DOAR informațiile din transcriere. Nu inventa nume, date sau cifre.
+  Folosește DOAR informațiile din transcriere. Nu inventa nume, date, cifre, sarcini sau decizii.
   Dacă o informație lipsește, scrie "nespecificat" (sau o listă goală).
   Scrie corect, cu diacritice (ă, â, î, ș, ț).
+# Grounding (see meetdoc/grounding.py):
+#   every list/table item carries a verbatim quote, checked against the transcript;
+#   evidence: false  -> plain list without quotes
+#   literal          -> value(s) must be spoken in the transcript (true, or a list of columns)
+#   verify           -> question a second LLM pass asks about each item and its quote
 fields:
   - {key: titlu, label: Titlu, type: text, hint: "titlu scurt al ședinței"}
-  - {key: data, label: Data, type: text, hint: "data, dacă este menționată"}
-  - {key: participanti, label: Participanți, type: list, hint: "nume sau etichete ale vorbitorilor"}
+  - {key: data, label: Data, type: text, hint: "data, dacă este menționată", literal: true}
+  - key: participanti
+    label: Participanți
+    type: list
+    hint: "nume rostite sau etichetele vorbitorilor (Vorbitor 1...)"
+    evidence: false
+    literal: true
   - {key: rezumat, label: Rezumat, type: text, hint: "3-5 propoziții despre ce s-a discutat"}
   - key: subiecte
     label: Subiecte discutate
     type: table
     columns: {subiect: Subiect, detalii: Detalii}
-  - {key: decizii, label: Decizii, type: list, hint: "decizii luate explicit"}
+  - key: decizii
+    label: Decizii
+    type: list
+    hint: "doar decizii luate explicit; altfel listă goală"
+    verify: "Fragmentul arată că participanții au luat explicit această decizie?"
   - key: actiuni
     label: Sarcini
     type: table
+    hint: "doar sarcini cerute, atribuite sau asumate explicit; altfel listă goală"
     columns: {sarcina: Sarcină, responsabil: Responsabil, termen: Termen}
+    literal: [responsabil, termen]
+    verify: "Fragmentul arată că cineva cere, atribuie sau își asumă explicit această sarcină?"

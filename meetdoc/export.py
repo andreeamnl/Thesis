@@ -1,6 +1,8 @@
 """Write the filled template to a Word document."""
 from docx import Document
-from docx.shared import Pt
+from docx.shared import Pt, RGBColor
+
+GREY = RGBColor(0x80, 0x80, 0x80)
 
 
 def _val(v):
@@ -22,13 +24,23 @@ def to_docx(tpl, data, path, transcript=None, meta=None):
         elif f["type"] == "list":
             doc.add_heading(f["label"], level=2)
             for item in v or ["nespecificat"]:
-                doc.add_paragraph(str(item), style="List Bullet")
+                p = doc.add_paragraph(style="List Bullet")
+                if isinstance(item, dict):
+                    p.add_run(_val(item.get("text")))
+                    if item.get("_ts"):
+                        r = p.add_run(f"  [{item['_ts']}]")
+                        r.font.color.rgb = GREY
+                        r.font.size = Pt(9)
+                else:
+                    p.add_run(str(item))
         elif f["type"] == "table":
             doc.add_heading(f["label"], level=2)
             if not v:
                 doc.add_paragraph("nespecificat")
                 continue
-            cols = f["columns"]
+            cols = dict(f["columns"])
+            if any(isinstance(r, dict) and r.get("_ts") for r in v):
+                cols["_ts"] = "Minut"  # where in the recording the row comes from
             table = doc.add_table(rows=1, cols=len(cols), style="Light Grid Accent 1")
             for cell, label in zip(table.rows[0].cells, cols.values()):
                 cell.text = label

@@ -33,7 +33,22 @@ uv run meetdoc meeting.wav --speakers 3 --prompt "Consiliul local, buget, Chiși
 uv run meetdoc meeting.wav --llm qwen3:4b --force
 ```
 
-wav/flac/mp3/ogg work directly; m4a/mp4 need `ffmpeg`.
+wav/flac/mp3/ogg are read directly; m4a/mp4/aac/webm go through ffmpeg. If ffmpeg isn't
+installed, the static binary from the `imageio-ffmpeg` package is used, so nothing extra is needed.
+
+## Keeping the LLM honest
+
+Small models like to invent tasks and decisions. Every list item and table row the LLM
+writes must come with a verbatim quote from the transcript, and `meetdoc/grounding.py` then:
+
+1. drops items whose quote can't be found in the transcript (fuzzy, diacritics-insensitive),
+   and stamps the kept ones with their minute in the recording;
+2. resets names, dates, owners and deadlines to "nespecificat" when they were never spoken
+   (`literal` in the template);
+3. asks the model once more, per task/decision, whether the quoted passage really states it
+   (`verify` in the template; skip with `--no-verify`).
+
+Everything removed is listed in `runs/<recording>/<template>.<llm>.grounding.json`.
 
 ## Templates
 
@@ -47,6 +62,7 @@ Add a new document type by copying a YAML file.
 uv run python scripts/make_fleurs_mix.py data/fleurs_ro --n 8   # multi-voice clip from FLEURS ro
 uv run meetdoc data/test_mix.wav
 uv run python scripts/score_asr.py runs/test_mix/transcript.json data/test_mix.ref.json
+uv run python -m pytest tests                                    # grounding checks, no models needed
 ```
 
 ## First results (MacBook Air M1, 8 GB, 105 s FLEURS test mix)
@@ -55,6 +71,6 @@ uv run python scripts/score_asr.py runs/test_mix/transcript.json data/test_mix.r
 |---|---|---|
 | VAD + Whisper turbo | ~40 s | WER 2.5%, CER 0.6% |
 | pyannote (CPU) | ~150 s | `--device mps` crashes on this setup; CPU is slow (~1.4× real time) |
-| gemma3 4B fill | ~200 s | valid JSON; invented 2 "tasks" not in the audio |
+| gemma3 4B fill | ~90-200 s | valid JSON; first version invented 2 "tasks", none after the grounding changes |
 
 Peak memory about 1.6 GB for the Python process (Ollama runs separately and unloads after use).

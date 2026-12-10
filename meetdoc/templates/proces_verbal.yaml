@@ -3,15 +3,15 @@ title: Proces-verbal
 instructions: >
   Ești un secretar care redactează procese-verbale oficiale în limba română,
   în stil administrativ formal. Folosește DOAR informațiile din transcriere.
-  Nu inventa nume, date, voturi sau cifre. Dacă o informație lipsește, scrie
+  Nu inventa nume, date, voturi, hotărâri sau cifre. Dacă o informație lipsește, scrie
   "nespecificat" (sau o listă goală). Scrie corect, cu diacritice.
 fields:
-  - {key: organizatie, label: Instituția / organizația, type: text}
-  - {key: data, label: Data, type: text}
-  - {key: loc, label: Locul, type: text}
-  - {key: presedinte, label: Președintele ședinței, type: text}
-  - {key: secretar, label: Secretar, type: text}
-  - {key: participanti, label: Participanți, type: list}
+  - {key: organizatie, label: Instituția / organizația, type: text, literal: true}
+  - {key: data, label: Data, type: text, literal: true}
+  - {key: loc, label: Locul, type: text, literal: true}
+  - {key: presedinte, label: Președintele ședinței, type: text, literal: true}
+  - {key: secretar, label: Secretar, type: text, literal: true}
+  - {key: participanti, label: Participanți, type: list, evidence: false, literal: true}
   - {key: ordinea_de_zi, label: Ordinea de zi, type: list}
   - key: desfasurare
     label: Desfășurarea ședinței
@@ -20,5 +20,8 @@ fields:
   - key: hotarari
     label: Hotărâri adoptate
     type: table
+    hint: "doar hotărâri adoptate explicit; altfel listă goală"
     columns: {hotarare: Hotărâre, vot: Rezultatul votului}
+    literal: [vot]
+    verify: "Fragmentul arată că această hotărâre a fost adoptată explicit (votată sau aprobată)?"
 signatures: [Președinte, Secretar]
