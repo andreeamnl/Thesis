@@ -8,18 +8,28 @@ from .audio import SR
 PIPELINE = "pyannote/speaker-diarization-community-1"
 
 
-def diarize(audio, num_speakers=None, device="cpu"):
+def load_pipeline(device="cpu"):
     from pyannote.audio import Pipeline
 
     pipe = Pipeline.from_pretrained(PIPELINE)
     pipe.to(torch.device(device))
+    return pipe
+
+
+def diarize(audio, num_speakers=None, device="cpu", pipe=None):
+    """Speaker turns for a 16 kHz mono array. Pass `pipe` to reuse a loaded pipeline."""
+    own = pipe is None
+    if own:
+        pipe = load_pipeline(device)
     out = pipe({"waveform": torch.from_numpy(audio)[None], "sample_rate": SR},
                num_speakers=num_speakers)
     ann = getattr(out, "exclusive_speaker_diarization", out)
     turns = [{"start": round(t.start, 2), "end": round(t.end, 2), "speaker": spk}
              for t, _, spk in ann.itertracks(yield_label=True)]
-    del pipe, out
-    gc.collect()
+    del out
+    if own:
+        del pipe
+        gc.collect()
     return turns
 
 

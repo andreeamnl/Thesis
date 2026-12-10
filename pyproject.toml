@@ -25,5 +25,6 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
+    "pyarrow>=26.0.1",
     "pytest>=9.2.0",
 ]
