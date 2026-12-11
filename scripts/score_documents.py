@@ -8,6 +8,7 @@ runs/<meeting>/<template>.<llm>.raw.json (straight from the LLM) and .json
   invented  document items that match no gold fact
   traps     invented items that match a proposal that was rejected/postponed/only mentioned
   dups      extra items repeating a gold fact already found
+  (items matching the script's "ambiguous" list are defensible either way and not counted)
 
 plus owner/deadline/vote accuracy for found tasks and decisions, and exact
 fields (date, chair...). Matching is lexical (shared word stems, diacritics
@@ -57,7 +58,7 @@ def same_value(gen, gold) -> bool:
     return len(g & h) / len(g) >= 0.5
 
 
-def score_items(gen_items, gold_items, traps, key_gold, extra_checks):
+def score_items(gen_items, gold_items, traps, key_gold, extra_checks, ambiguous=()):
     """Greedy best-match of generated items to gold items."""
     out = {"gold": len(gold_items), "found": 0, "invented": 0, "traps": 0, "dups": 0,
            "attr_ok": 0, "attr_total": 0, "log": []}
@@ -70,6 +71,10 @@ def score_items(gen_items, gold_items, traps, key_gold, extra_checks):
             if o > best:
                 best, best_i = o, i
         trap = max((overlap(text, t) for t in traps), default=0.0)
+        amb = max((overlap(text, t) for t in ambiguous), default=0.0)
+        if amb >= MATCH and amb > best and amb >= trap:
+            out["log"].append(("ambiguous", text, ""))  # defensible either way: not counted
+            continue
         if best >= MATCH and best >= trap:
             if best_i in found:
                 out["dups"] += 1
@@ -109,17 +114,18 @@ def as_items(v, text_key):
 def score_meeting(meeting: dict, doc: dict) -> dict:
     f = meeting["facts"]
     traps = f.get("not_decided", [])
+    amb = f.get("ambiguous", [])
     res = {}
     if meeting["template"] == "minutes":
         res["tasks"] = score_items(as_items(doc.get("actiuni"), "sarcina"), f.get("tasks", []), traps,
-                                   lambda g: g["task"], [("responsabil", "owner"), ("termen", "deadline")])
+                                   lambda g: g["task"], [("responsabil", "owner"), ("termen", "deadline")], amb)
         dec = [{"decision": d} if isinstance(d, str) else d for d in f.get("decisions", [])]
         res["decisions"] = score_items(as_items(doc.get("decizii"), "text"), dec, traps,
-                                       lambda g: g["decision"], [])
+                                       lambda g: g["decision"], [], amb)
         exact = {"data": f.get("date")}
     else:
         res["decisions"] = score_items(as_items(doc.get("hotarari"), "hotarare"), f.get("decisions", []),
-                                       traps, lambda g: g["decision"], [("vot", "vote")])
+                                       traps, lambda g: g["decision"], [("vot", "vote")], amb)
         res["agenda"] = score_items(as_items(doc.get("ordinea_de_zi"), "text"),
                                     [{"item": a} for a in f.get("agenda", [])], [], lambda g: g["item"], [])
         exact = {"data": f.get("date"), "loc": f.get("place"), "presedinte": f.get("chair"),

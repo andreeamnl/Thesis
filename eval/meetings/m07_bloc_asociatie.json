@@ -95,8 +95,9 @@
         "deadline": null
       }
     ],
-    "not_decided": [
-      "Lift complet nou (respins, prea scump)"
+    "not_decided": [],
+    "ambiguous": [
+      "Lift complet nou (nu își permit, nu se mai discută)"
     ]
   }
 }

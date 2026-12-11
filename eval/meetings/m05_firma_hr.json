@@ -68,8 +68,7 @@
       "Sorin Dinu"
     ],
     "decisions": [
-      "Se angajează o singură persoană acum în vânzări; al doilea post rămâne liber până în martie",
-      "Bonusurile se discută în ședința din decembrie"
+      "Se angajează o singură persoană acum în vânzări; al doilea post rămâne liber până în martie"
     ],
     "tasks": [
       {
@@ -84,8 +83,11 @@
       }
     ],
     "not_decided": [
-      "Bonus de 5% din salariu pentru toți angajații (respins)",
-      "Lucru de acasă două zile pe săptămână (nediscutat)"
+      "Lucru de acasă două zile pe săptămână (nediscutat)",
+      "Bonusurile se discută în ședința din decembrie (amânare)"
+    ],
+    "ambiguous": [
+      "Bonus de 5% din salariu pentru toți angajații (respins de director, rediscutat în decembrie)"
     ]
   }
 }

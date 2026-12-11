@@ -91,7 +91,9 @@
       }
     ],
     "not_decided": [
-      "Ovidiu trimite oferta (reatribuită Biancăi)",
+      "Ovidiu Pană trimite oferta (sarcină retrasă, el e la târg)"
+    ],
+    "ambiguous": [
       "Intrarea pe piața din Ungaria (prea devreme)"
     ]
   }

@@ -83,15 +83,12 @@
       {
         "decision": "Aviz favorabil pentru parcul de pe strada Morii",
         "vote": "5 pentru, unanimitate"
-      },
-      {
-        "decision": "Avizul pentru benzinăria de lângă școală este respins",
-        "vote": "0 pentru, 5 împotrivă"
       }
     ],
     "tasks": [],
     "not_decided": [
-      "Mutarea benzinăriei în zona industrială (nu există cerere nouă)"
+      "Mutarea benzinăriei în zona industrială (nu există cerere nouă)",
+      "Avizul pentru benzinăria de lângă școală (respins: 0 pentru, 5 împotrivă)"
     ]
   }
 }
