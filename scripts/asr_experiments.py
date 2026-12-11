@@ -23,7 +23,7 @@ import soundfile as sf
 from meetdoc.metrics import norm, scores
 
 MLX = "mlx-community/"
-DIACRITICS_PROMPT = "Transcriere în limba română, cu diacritice corecte: ă, â, î, ș, ț."
+from meetdoc.asr import BASE_PROMPT as DIACRITICS_PROMPT
 
 # name: (model repo, language or None for auto-detect, initial prompt)
 SETUPS = {

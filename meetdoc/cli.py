@@ -49,7 +49,8 @@ def run(args):
         chunks = speech_chunks(get_audio())
         print(f"  {len(chunks)} speech chunks")
         return asr.transcribe(get_audio(), chunks, model=args.whisper,
-                              language=args.language, initial_prompt=args.prompt)
+                              language=args.language,
+                              initial_prompt=asr.build_prompt(args.prompt, args.language))
     segments = _cached(work / "transcript.json", args.force, do_asr)
 
     print("[2/4] Speaker labels")
@@ -105,7 +106,7 @@ def main():
     p.add_argument("--workdir", default="runs")
     p.add_argument("--language", default="ro")
     p.add_argument("--whisper", default=asr.DEFAULT_MODEL)
-    p.add_argument("--prompt", help="Whisper initial prompt, e.g. domain terms and names")
+    p.add_argument("--prompt", help="extra Whisper prompt: domain terms and names (added to the default diacritics prompt)")
     p.add_argument("--llm", default=llm.DEFAULT_MODEL, help="Ollama model name")
     p.add_argument("--ctx", type=int, default=8192, help="LLM context window (tokens)")
     p.add_argument("--speakers", type=int, help="number of speakers, if known")

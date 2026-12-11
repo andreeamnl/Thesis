@@ -62,6 +62,8 @@ Add a new document type by copying a YAML file.
 uv run python scripts/make_fleurs_mix.py data/fleurs_ro --n 8   # multi-voice clip from FLEURS ro
 uv run meetdoc data/test_mix.wav
 uv run python scripts/score_asr.py runs/test_mix/transcript.json data/test_mix.ref.json
+uv run python scripts/asr_experiments.py --limit 20             # Whisper setups (drop --limit: hours)
+uv run python scripts/diar_experiments.py make && uv run python scripts/diar_experiments.py run
 uv run python -m pytest tests                                    # grounding checks, no models needed
 ```
 
@@ -72,5 +74,10 @@ uv run python -m pytest tests                                    # grounding che
 | VAD + Whisper turbo | ~40 s | WER 2.5%, CER 0.6% |
 | pyannote (CPU) | ~150 s | `--device mps` crashes on this setup; CPU is slow (~1.4× real time) |
 | gemma3 4B fill | ~90-200 s | valid JSON; first version invented 2 "tasks", none after the grounding changes |
+
+Full experiments: [`results/asr_fleurs_test.md`](results/asr_fleurs_test.md) (Whisper, 883 FLEURS
+test clips: turbo + a diacritics prompt, now the default, gives 9.4% WER at 0.24× real time) and
+[`results/diarization_vox.md`](results/diarization_vox.md) (pyannote on 12 VoxPopuli meetings:
+5.9% DER with the speaker count given, 9.0% without).
 
 Peak memory about 1.6 GB for the Python process (Ollama runs separately and unloads after use).

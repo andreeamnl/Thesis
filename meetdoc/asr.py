@@ -4,6 +4,14 @@ import gc
 from .audio import SR
 
 DEFAULT_MODEL = "mlx-community/whisper-large-v3-turbo"
+# Asking for diacritics lowers WER on FLEURS ro test from 10.9% to 9.4% (results/asr_fleurs_test.md).
+BASE_PROMPT = "Transcriere în limba română, cu diacritice corecte: ă, â, î, ș, ț."
+
+
+def build_prompt(extra=None, language="ro"):
+    """Default prompt for Romanian, plus optional domain terms/names from the user."""
+    base = BASE_PROMPT if language == "ro" else ""
+    return " ".join(p for p in (base, extra) if p) or None
 
 
 def transcribe(audio, chunks, model=DEFAULT_MODEL, language="ro", initial_prompt=None):
