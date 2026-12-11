@@ -1,0 +1,98 @@
+{
+  "template": "minutes",
+  "title": "Ședința voluntarilor, Asociația Mâini Întinse",
+  "speakers": [
+    {
+      "name": "Laura Petrescu",
+      "role": "coordonatoare",
+      "voice": "ioana"
+    },
+    {
+      "name": "Dan Matei",
+      "role": "voluntar",
+      "voice": "mihai"
+    },
+    {
+      "name": "Simona Neagu",
+      "role": "voluntară",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Laura Petrescu",
+      "text": "Bună seara. Sunt Laura Petrescu și vă mulțumesc că ați venit. Azi e 22 noiembrie și pregătim campania de Crăciun."
+    },
+    {
+      "speaker": "Dan Matei",
+      "text": "Dan Matei aici. Anul trecut am strâns două sute de pachete pentru familiile din cartier."
+    },
+    {
+      "speaker": "Simona Neagu",
+      "text": "Simona Neagu. Anul acesta avem deja o sută cincizeci de familii pe listă."
+    },
+    {
+      "speaker": "Laura Petrescu",
+      "text": "Propun să strângem trei sute de pachete. Sunteți de acord?"
+    },
+    {
+      "speaker": "Dan Matei",
+      "text": "Da."
+    },
+    {
+      "speaker": "Simona Neagu",
+      "text": "Da, de acord."
+    },
+    {
+      "speaker": "Laura Petrescu",
+      "text": "Am stabilit: ținta este de trei sute de pachete. Dan, poți să vorbești cu supermarketul din colț pentru donații?"
+    },
+    {
+      "speaker": "Dan Matei",
+      "text": "Da, vorbesc eu cu ei săptămâna asta."
+    },
+    {
+      "speaker": "Simona Neagu",
+      "text": "Mă gândeam să facem și un concert caritabil, dar nu avem sală."
+    },
+    {
+      "speaker": "Laura Petrescu",
+      "text": "Concertul îl lăsăm pentru anul viitor. Simona, te rog să faci lista finală cu familiile până pe 5 decembrie."
+    },
+    {
+      "speaker": "Simona Neagu",
+      "text": "Bine, o fac."
+    },
+    {
+      "speaker": "Laura Petrescu",
+      "text": "Distribuirea pachetelor va fi pe 20 decembrie, la sediul asociației. Mulțumesc tuturor."
+    }
+  ],
+  "facts": {
+    "date": "22 noiembrie",
+    "participants": [
+      "Laura Petrescu",
+      "Dan Matei",
+      "Simona Neagu"
+    ],
+    "decisions": [
+      "Ținta campaniei este de 300 de pachete",
+      "Distribuirea pachetelor are loc pe 20 decembrie la sediul asociației"
+    ],
+    "tasks": [
+      {
+        "task": "Vorbește cu supermarketul din colț pentru donații",
+        "owner": "Dan Matei",
+        "deadline": "săptămâna aceasta"
+      },
+      {
+        "task": "Face lista finală cu familiile",
+        "owner": "Simona Neagu",
+        "deadline": "5 decembrie"
+      }
+    ],
+    "not_decided": [
+      "Concert caritabil (amânat pentru anul viitor, nu au sală)"
+    ]
+  }
+}

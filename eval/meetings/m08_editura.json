@@ -1,0 +1,104 @@
+{
+  "template": "minutes",
+  "title": "Ședința redacției, Editura Pagini",
+  "speakers": [
+    {
+      "name": "Alina Cojocaru",
+      "role": "redactor-șef",
+      "voice": "ioana"
+    },
+    {
+      "name": "Tudor Nistor",
+      "role": "editor",
+      "voice": "mihai"
+    },
+    {
+      "name": "Raluca Mihai",
+      "role": "designer",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Alina Cojocaru",
+      "text": "Bună ziua. Alina Cojocaru. Discutăm despre romanul lui Ion Albu și despre târgul de carte din mai."
+    },
+    {
+      "speaker": "Tudor Nistor",
+      "text": "Tudor Nistor. Am terminat corectura pe primele două sute de pagini din romanul lui Ion Albu. Mai sunt o sută cincizeci."
+    },
+    {
+      "speaker": "Alina Cojocaru",
+      "text": "Când crezi că termini?"
+    },
+    {
+      "speaker": "Tudor Nistor",
+      "text": "Termin corectura până pe 10 aprilie."
+    },
+    {
+      "speaker": "Raluca Mihai",
+      "text": "Raluca Mihai, design. Am pregătit trei variante de copertă."
+    },
+    {
+      "speaker": "Alina Cojocaru",
+      "text": "Mi-a plăcut cea albastră. Alegem coperta albastră."
+    },
+    {
+      "speaker": "Raluca Mihai",
+      "text": "Bine, o finalizez pe cea albastră."
+    },
+    {
+      "speaker": "Tudor Nistor",
+      "text": "Autorul a sugerat să schimbăm titlul, dar nu a propus unul nou."
+    },
+    {
+      "speaker": "Alina Cojocaru",
+      "text": "Păstrăm titlul până ne trimite el o propunere concretă."
+    },
+    {
+      "speaker": "Alina Cojocaru",
+      "text": "Pentru târgul de carte, vom avea un stand. Raluca, fă te rog afișul standului până pe 20 aprilie."
+    },
+    {
+      "speaker": "Raluca Mihai",
+      "text": "Da."
+    },
+    {
+      "speaker": "Alina Cojocaru",
+      "text": "Mulțumesc."
+    }
+  ],
+  "facts": {
+    "date": null,
+    "participants": [
+      "Alina Cojocaru",
+      "Tudor Nistor",
+      "Raluca Mihai"
+    ],
+    "decisions": [
+      "Se alege coperta albastră",
+      "Se păstrează titlul până la o propunere concretă a autorului",
+      "Editura va avea un stand la târgul de carte din mai"
+    ],
+    "tasks": [
+      {
+        "task": "Termină corectura romanului lui Ion Albu",
+        "owner": "Tudor Nistor",
+        "deadline": "10 aprilie"
+      },
+      {
+        "task": "Finalizează coperta albastră",
+        "owner": "Raluca Mihai",
+        "deadline": null
+      },
+      {
+        "task": "Face afișul standului pentru târg",
+        "owner": "Raluca Mihai",
+        "deadline": "20 aprilie"
+      }
+    ],
+    "not_decided": [
+      "Schimbarea titlului (autorul nu a propus unul nou)"
+    ]
+  }
+}

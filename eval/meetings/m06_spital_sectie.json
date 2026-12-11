@@ -1,0 +1,103 @@
+{
+  "template": "minutes",
+  "title": "Raport de gardă, Secția de pediatrie",
+  "speakers": [
+    {
+      "name": "Irina Popa",
+      "role": "medic șef de secție",
+      "voice": "ioana"
+    },
+    {
+      "name": "Cosmin Barbu",
+      "role": "medic rezident",
+      "voice": "mihai"
+    },
+    {
+      "name": "Gabriela Ilie",
+      "role": "asistentă șefă",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Irina Popa",
+      "text": "Bună dimineața. Sunt doctor Irina Popa, începem raportul de gardă de vineri, 12 martie."
+    },
+    {
+      "speaker": "Cosmin Barbu",
+      "text": "Cosmin Barbu, rezident. Peste noapte am avut patru internări noi, toate cu viroze respiratorii."
+    },
+    {
+      "speaker": "Gabriela Ilie",
+      "text": "Gabriela Ilie, asistentă șefă. Ne-a mai rămas stoc de seringi pentru o săptămână."
+    },
+    {
+      "speaker": "Irina Popa",
+      "text": "Gabriela, te rog să faci comanda de seringi azi."
+    },
+    {
+      "speaker": "Gabriela Ilie",
+      "text": "Da, o trimit azi până la prânz."
+    },
+    {
+      "speaker": "Cosmin Barbu",
+      "text": "Am citit că alte spitale au introdus un sistem electronic de triaj. Poate ar merita și la noi."
+    },
+    {
+      "speaker": "Irina Popa",
+      "text": "E o idee interesantă, dar nu depinde de noi, ține de conducerea spitalului."
+    },
+    {
+      "speaker": "Irina Popa",
+      "text": "Am hotărât ca de luni vizitele pentru părinți să fie între orele șaisprezece și optsprezece, din cauza virozelor."
+    },
+    {
+      "speaker": "Cosmin Barbu",
+      "text": "Înțeleg. Să anunț eu părinții?"
+    },
+    {
+      "speaker": "Irina Popa",
+      "text": "Nu, anunțul îl pune Gabriela la intrare. Tu te ocupi de foile de observație pentru cele patru internări, până la sfârșitul zilei."
+    },
+    {
+      "speaker": "Gabriela Ilie",
+      "text": "Pun anunțul la intrare."
+    },
+    {
+      "speaker": "Irina Popa",
+      "text": "Bun. Asta a fost tot."
+    }
+  ],
+  "facts": {
+    "date": "12 martie",
+    "participants": [
+      "Irina Popa",
+      "Cosmin Barbu",
+      "Gabriela Ilie"
+    ],
+    "decisions": [
+      "De luni vizitele părinților sunt între orele 16 și 18"
+    ],
+    "tasks": [
+      {
+        "task": "Face comanda de seringi",
+        "owner": "Gabriela Ilie",
+        "deadline": "azi, până la prânz"
+      },
+      {
+        "task": "Pune anunțul despre vizite la intrare",
+        "owner": "Gabriela Ilie",
+        "deadline": null
+      },
+      {
+        "task": "Completează foile de observație pentru cele patru internări",
+        "owner": "Cosmin Barbu",
+        "deadline": "sfârșitul zilei"
+      }
+    ],
+    "not_decided": [
+      "Sistem electronic de triaj (nu depinde de secție)",
+      "Cosmin anunță părinții (anulat, o face Gabriela)"
+    ]
+  }
+}

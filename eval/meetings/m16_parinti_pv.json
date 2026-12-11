@@ -1,0 +1,98 @@
+{
+  "template": "proces_verbal",
+  "title": "Ședința Comitetului de părinți, Liceul Teoretic Mihai Viteazul",
+  "speakers": [
+    {
+      "name": "Liliana Toader",
+      "role": "președinta comitetului",
+      "voice": "ioana"
+    },
+    {
+      "name": "Răzvan Iordache",
+      "role": "secretar",
+      "voice": "mihai"
+    },
+    {
+      "name": "Mirela Cristea",
+      "role": "părinte",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Liliana Toader",
+      "text": "Bună seara. Liliana Toader, președinta Comitetului de părinți al Liceului Teoretic Mihai Viteazul. Ședința de azi, 20 septembrie 2027, are loc în sala profesorală."
+    },
+    {
+      "speaker": "Răzvan Iordache",
+      "text": "Răzvan Iordache, secretar. Sunt prezenți nouăsprezece părinți, câte unul din fiecare clasă."
+    },
+    {
+      "speaker": "Liliana Toader",
+      "text": "Ordinea de zi: unu, fondul clasei pentru acest an; doi, excursia de primăvară."
+    },
+    {
+      "speaker": "Mirela Cristea",
+      "text": "Mirela Cristea. Propun un fond al clasei de două sute de lei pe an pentru fiecare elev."
+    },
+    {
+      "speaker": "Liliana Toader",
+      "text": "Supun la vot fondul de două sute de lei pe an."
+    },
+    {
+      "speaker": "Răzvan Iordache",
+      "text": "Șaptesprezece voturi pentru, două împotrivă. Propunerea a fost adoptată."
+    },
+    {
+      "speaker": "Mirela Cristea",
+      "text": "Pentru excursie, propun Delta Dunării, în mai."
+    },
+    {
+      "speaker": "Liliana Toader",
+      "text": "Supun la vot excursia în Delta Dunării, în luna mai."
+    },
+    {
+      "speaker": "Răzvan Iordache",
+      "text": "Nouă voturi pentru, zece împotrivă. Propunerea nu a fost adoptată."
+    },
+    {
+      "speaker": "Liliana Toader",
+      "text": "Destinația excursiei rămâne în discuție la ședința următoare."
+    },
+    {
+      "speaker": "Mirela Cristea",
+      "text": "Câțiva părinți au cerut și uniforme noi pentru elevi."
+    },
+    {
+      "speaker": "Liliana Toader",
+      "text": "Uniformele nu sunt pe ordinea de zi. Declar ședința închisă."
+    }
+  ],
+  "facts": {
+    "organization": "Comitetul de părinți, Liceul Teoretic Mihai Viteazul",
+    "date": "20 septembrie 2027",
+    "place": "sala profesorală",
+    "chair": "Liliana Toader",
+    "secretary": "Răzvan Iordache",
+    "participants": [
+      "Liliana Toader",
+      "Răzvan Iordache",
+      "Mirela Cristea"
+    ],
+    "agenda": [
+      "Fondul clasei pentru acest an",
+      "Excursia de primăvară"
+    ],
+    "decisions": [
+      {
+        "decision": "Fondul clasei este de 200 de lei pe an pentru fiecare elev",
+        "vote": "17 pentru, 2 împotrivă"
+      }
+    ],
+    "tasks": [],
+    "not_decided": [
+      "Excursia în Delta Dunării în mai (respinsă: 9 pentru, 10 împotrivă)",
+      "Uniforme noi pentru elevi (nu e pe ordinea de zi)"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "template": "proces_verbal",
+  "title": "Adunarea generală a Asociației de Proprietari Bloc C2",
+  "speakers": [
+    {
+      "name": "Nicolae Barbu",
+      "role": "președinte",
+      "voice": "mihai"
+    },
+    {
+      "name": "Elisabeta Pavel",
+      "role": "secretar",
+      "voice": "ioana"
+    },
+    {
+      "name": "Ștefan Grigore",
+      "role": "proprietar",
+      "voice": "mihai_high"
+    },
+    {
+      "name": "Lucia Dumitru",
+      "role": "proprietar",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Nicolae Barbu",
+      "text": "Bună seara. Nicolae Barbu, președintele Asociației de Proprietari Bloc C2. Deschid adunarea generală de astăzi, 10 aprilie 2027, în holul blocului."
+    },
+    {
+      "speaker": "Elisabeta Pavel",
+      "text": "Elisabeta Pavel, secretar. Sunt prezenți douăzeci și opt de proprietari din patruzeci."
+    },
+    {
+      "speaker": "Nicolae Barbu",
+      "text": "Avem un singur punct: izolarea termică a fațadei."
+    },
+    {
+      "speaker": "Ștefan Grigore",
+      "text": "Ștefan Grigore. Avem o ofertă de două sute cincizeci de mii de lei pentru izolarea fațadei."
+    },
+    {
+      "speaker": "Lucia Dumitru",
+      "text": "Lucia Dumitru. E prea scump pentru noi. Propun să așteptăm programul de finanțare al primăriei."
+    },
+    {
+      "speaker": "Nicolae Barbu",
+      "text": "Supun la vot izolarea fațadei acum, cu oferta de două sute cincizeci de mii de lei."
+    },
+    {
+      "speaker": "Elisabeta Pavel",
+      "text": "Opt voturi pentru, douăzeci împotrivă. Propunerea a fost respinsă."
+    },
+    {
+      "speaker": "Nicolae Barbu",
+      "text": "Supun la vot propunerea doamnei Dumitru: înscrierea blocului în programul de finanțare al primăriei."
+    },
+    {
+      "speaker": "Elisabeta Pavel",
+      "text": "Douăzeci și cinci de voturi pentru, trei abțineri. Propunerea a fost adoptată."
+    },
+    {
+      "speaker": "Ștefan Grigore",
+      "text": "Mai era vorba și de schimbarea interfonului, dar nu s-a pregătit nicio ofertă."
+    },
+    {
+      "speaker": "Nicolae Barbu",
+      "text": "Interfonul îl discutăm altă dată. Declar adunarea închisă."
+    }
+  ],
+  "facts": {
+    "organization": "Asociația de Proprietari Bloc C2",
+    "date": "10 aprilie 2027",
+    "place": "holul blocului",
+    "chair": "Nicolae Barbu",
+    "secretary": "Elisabeta Pavel",
+    "participants": [
+      "Nicolae Barbu",
+      "Elisabeta Pavel",
+      "Ștefan Grigore",
+      "Lucia Dumitru"
+    ],
+    "agenda": [
+      "Izolarea termică a fațadei"
+    ],
+    "decisions": [
+      {
+        "decision": "Blocul se înscrie în programul de finanțare al primăriei pentru izolare",
+        "vote": "25 pentru, 3 abțineri"
+      }
+    ],
+    "tasks": [],
+    "not_decided": [
+      "Izolarea fațadei acum cu oferta de 250.000 lei (respinsă: 8 pentru, 20 împotrivă)",
+      "Schimbarea interfonului (nicio ofertă, altă dată)"
+    ]
+  }
+}

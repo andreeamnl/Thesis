@@ -25,7 +25,7 @@ from .templates import QUOTE, needs_quote
 
 MISSING = "nespecificat"
 LINE_RE = re.compile(r"^\[(?P<ts>[\d:]+)\]\s*(?:(?P<spk>[^:\]]{1,40}):\s)?(?P<text>.*)$")
-MIN_QUOTE_WORDS = 4
+MIN_QUOTE_WORDS = 3
 QUOTE_THRESHOLD = 0.75   # share of quote words found in order in one transcript window
 LITERAL_THRESHOLD = 0.75  # share of a value's words found anywhere in the transcript
 
@@ -74,6 +74,7 @@ class Transcript:
         q = norm_words(quote)
         if len(q) < MIN_QUOTE_WORDS or not self.words:
             return 0.0, None
+        short = len(q) < 5  # a 3-4 word quote must match exactly, or it proves nothing
         # Candidate windows start near any occurrence of one of the quote's first words.
         heads = set(q[:3])
         starts = {max(0, i - 2) for i, w in enumerate(self.words) if w in heads}
@@ -85,7 +86,7 @@ class Transcript:
             score = sum(b.size for b in blocks) / len(q)
             if score > best and blocks[0].size:
                 best, best_i = score, i + blocks[0].a  # first matched word, for the timestamp
-        if best_i is None:
+        if best_i is None or (short and best < 1.0):
             return 0.0, None
         return best, self.word_line[best_i]
 

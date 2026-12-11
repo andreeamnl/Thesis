@@ -1,0 +1,102 @@
+{
+  "template": "minutes",
+  "title": "Întâlnirea comitetului asociației de proprietari, blocul A4",
+  "speakers": [
+    {
+      "name": "Florin Georgescu",
+      "role": "președinte asociație",
+      "voice": "mihai"
+    },
+    {
+      "name": "Doina Moraru",
+      "role": "administrator",
+      "voice": "ioana_low"
+    },
+    {
+      "name": "Mihai Sandu",
+      "role": "cenzor",
+      "voice": "mihai_high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Florin Georgescu",
+      "text": "Bună seara. Sunt Florin Georgescu. Ne-am adunat pentru problema liftului și pentru curățenie."
+    },
+    {
+      "speaker": "Doina Moraru",
+      "text": "Doina Moraru, administrator. Liftul s-a oprit de trei ori luna aceasta. Firma de service cere opt mii de lei pentru reparația motorului."
+    },
+    {
+      "speaker": "Mihai Sandu",
+      "text": "Mihai Sandu, cenzor. În fondul de reparații avem zece mii de lei."
+    },
+    {
+      "speaker": "Florin Georgescu",
+      "text": "Atunci aprobăm reparația motorului liftului din fondul de reparații."
+    },
+    {
+      "speaker": "Doina Moraru",
+      "text": "Contactez firma de service să înceapă lucrarea."
+    },
+    {
+      "speaker": "Mihai Sandu",
+      "text": "Unii locatari vor un lift complet nou, dar costă peste o sută de mii de lei."
+    },
+    {
+      "speaker": "Florin Georgescu",
+      "text": "Nu ne permitem un lift nou. Nu mai discutăm asta acum."
+    },
+    {
+      "speaker": "Doina Moraru",
+      "text": "La curățenie, firma actuală nu vine regulat."
+    },
+    {
+      "speaker": "Florin Georgescu",
+      "text": "Doina, te rog să cauți încă două firme de curățenie și să ne prezinți ofertele la următoarea întâlnire."
+    },
+    {
+      "speaker": "Doina Moraru",
+      "text": "Bine."
+    },
+    {
+      "speaker": "Mihai Sandu",
+      "text": "Și eu verific contractul actual, să vedem dacă îl putem rezilia fără penalități."
+    },
+    {
+      "speaker": "Florin Georgescu",
+      "text": "Mulțumesc. Ne vedem peste o lună."
+    }
+  ],
+  "facts": {
+    "date": null,
+    "participants": [
+      "Florin Georgescu",
+      "Doina Moraru",
+      "Mihai Sandu"
+    ],
+    "decisions": [
+      "Se aprobă reparația motorului liftului din fondul de reparații (8.000 lei)"
+    ],
+    "tasks": [
+      {
+        "task": "Contactează firma de service pentru reparația liftului",
+        "owner": "Doina Moraru",
+        "deadline": null
+      },
+      {
+        "task": "Caută încă două firme de curățenie și prezintă ofertele",
+        "owner": "Doina Moraru",
+        "deadline": "următoarea întâlnire"
+      },
+      {
+        "task": "Verifică dacă contractul de curățenie se poate rezilia fără penalități",
+        "owner": "Mihai Sandu",
+        "deadline": null
+      }
+    ],
+    "not_decided": [
+      "Lift complet nou (respins, prea scump)"
+    ]
+  }
+}

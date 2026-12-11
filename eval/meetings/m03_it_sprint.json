@@ -1,0 +1,104 @@
+{
+  "template": "minutes",
+  "title": "Planificare sprint, echipa de dezvoltare",
+  "speakers": [
+    {
+      "name": "Radu Ene",
+      "role": "team lead",
+      "voice": "mihai"
+    },
+    {
+      "name": "Ioana Lazăr",
+      "role": "dezvoltator",
+      "voice": "ioana"
+    },
+    {
+      "name": "Bogdan Toma",
+      "role": "tester",
+      "voice": "mihai_high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Radu Ene",
+      "text": "Salut. Sunt Radu Ene. Azi e 1 februarie și facem planificarea sprintului care începe luni."
+    },
+    {
+      "speaker": "Ioana Lazăr",
+      "text": "Eu sunt Ioana Lazăr. Modulul de autentificare are încă o eroare la resetarea parolei."
+    },
+    {
+      "speaker": "Bogdan Toma",
+      "text": "Bogdan Toma, de la testare. Am reprodus eroarea de trei ori ieri, apare doar pe telefon."
+    },
+    {
+      "speaker": "Radu Ene",
+      "text": "Bine. Ioana, te rog să repari eroarea de resetare a parolei până miercuri."
+    },
+    {
+      "speaker": "Ioana Lazăr",
+      "text": "Da, o rezolv eu."
+    },
+    {
+      "speaker": "Bogdan Toma",
+      "text": "Ar fi frumos să trecem tot proiectul pe o versiune nouă de framework, dar durează mult."
+    },
+    {
+      "speaker": "Radu Ene",
+      "text": "Nu în sprintul ăsta. Rămânem pe versiunea actuală."
+    },
+    {
+      "speaker": "Radu Ene",
+      "text": "Am decis să lansăm versiunea doi punct unu pe 19 februarie."
+    },
+    {
+      "speaker": "Bogdan Toma",
+      "text": "Atunci eu scriu testele automate pentru ecranul de plată până pe 15 februarie."
+    },
+    {
+      "speaker": "Radu Ene",
+      "text": "Perfect. Și eu vorbesc cu clientul despre noile cerințe, până vineri."
+    },
+    {
+      "speaker": "Ioana Lazăr",
+      "text": "Clientul a zis că poate vrea și o aplicație pentru tabletă, dar nu e sigur."
+    },
+    {
+      "speaker": "Radu Ene",
+      "text": "Așteptăm să se hotărască el. Gata, mulțumesc tuturor."
+    }
+  ],
+  "facts": {
+    "date": "1 februarie",
+    "participants": [
+      "Radu Ene",
+      "Ioana Lazăr",
+      "Bogdan Toma"
+    ],
+    "decisions": [
+      "Se rămâne pe versiunea actuală de framework în acest sprint",
+      "Versiunea 2.1 se lansează pe 19 februarie"
+    ],
+    "tasks": [
+      {
+        "task": "Repară eroarea de resetare a parolei",
+        "owner": "Ioana Lazăr",
+        "deadline": "miercuri"
+      },
+      {
+        "task": "Scrie testele automate pentru ecranul de plată",
+        "owner": "Bogdan Toma",
+        "deadline": "15 februarie"
+      },
+      {
+        "task": "Discută cu clientul despre noile cerințe",
+        "owner": "Radu Ene",
+        "deadline": "vineri"
+      }
+    ],
+    "not_decided": [
+      "Trecerea proiectului pe o versiune nouă de framework (respinsă pentru acest sprint)",
+      "Aplicație pentru tabletă (clientul nu s-a hotărât)"
+    ]
+  }
+}

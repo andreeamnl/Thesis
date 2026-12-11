@@ -1,0 +1,98 @@
+{
+  "template": "minutes",
+  "title": "Ședința săptămânală, startup-ul Verde",
+  "speakers": [
+    {
+      "name": "Marius Avram",
+      "role": "fondator",
+      "voice": "mihai"
+    },
+    {
+      "name": "Bianca Florea",
+      "role": "marketing",
+      "voice": "ioana_low"
+    },
+    {
+      "name": "Ovidiu Pană",
+      "role": "vânzări",
+      "voice": "mihai_high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Marius Avram",
+      "text": "Salut. Marius Avram. Ședința de luni, 3 noiembrie. Avem campania de marketing și un client nou."
+    },
+    {
+      "speaker": "Bianca Florea",
+      "text": "Bianca Florea. Campania pe rețelele sociale a adus o mie două sute de vizitatori noi săptămâna trecută."
+    },
+    {
+      "speaker": "Marius Avram",
+      "text": "Foarte bine. Continuăm campania încă o lună, cu același buget."
+    },
+    {
+      "speaker": "Ovidiu Pană",
+      "text": "Ovidiu Pană, vânzări. Clientul nou, o fermă din Buzău, vrea o ofertă pentru cincizeci de senzori."
+    },
+    {
+      "speaker": "Marius Avram",
+      "text": "Ovidiu, trimite tu oferta până miercuri."
+    },
+    {
+      "speaker": "Ovidiu Pană",
+      "text": "Miercuri sunt la un târg la Cluj. Poate o face Bianca?"
+    },
+    {
+      "speaker": "Marius Avram",
+      "text": "Bine, atunci Bianca trimite oferta, tot până miercuri."
+    },
+    {
+      "speaker": "Bianca Florea",
+      "text": "Da, o trimit eu."
+    },
+    {
+      "speaker": "Ovidiu Pană",
+      "text": "Am putea să intrăm și pe piața din Ungaria, am văzut că e cerere."
+    },
+    {
+      "speaker": "Marius Avram",
+      "text": "E prea devreme pentru Ungaria. Ovidiu, tu adu-mi după târg lista de contacte de la Cluj."
+    },
+    {
+      "speaker": "Ovidiu Pană",
+      "text": "Sigur."
+    },
+    {
+      "speaker": "Marius Avram",
+      "text": "Mulțumesc, spor la treabă."
+    }
+  ],
+  "facts": {
+    "date": "3 noiembrie",
+    "participants": [
+      "Marius Avram",
+      "Bianca Florea",
+      "Ovidiu Pană"
+    ],
+    "decisions": [
+      "Campania pe rețelele sociale continuă încă o lună cu același buget"
+    ],
+    "tasks": [
+      {
+        "task": "Trimite oferta pentru cei 50 de senzori fermei din Buzău",
+        "owner": "Bianca Florea",
+        "deadline": "miercuri"
+      },
+      {
+        "task": "Aduce lista de contacte de la târgul din Cluj",
+        "owner": "Ovidiu Pană",
+        "deadline": "după târg"
+      }
+    ],
+    "not_decided": [
+      "Ovidiu trimite oferta (reatribuită Biancăi)",
+      "Intrarea pe piața din Ungaria (prea devreme)"
+    ]
+  }
+}

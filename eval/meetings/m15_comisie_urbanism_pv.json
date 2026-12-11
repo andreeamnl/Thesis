@@ -1,0 +1,97 @@
+{
+  "template": "proces_verbal",
+  "title": "Ședința Comisiei de urbanism a Primăriei Orașului Sălcuța",
+  "speakers": [
+    {
+      "name": "Victor Albu",
+      "role": "președintele comisiei",
+      "voice": "mihai"
+    },
+    {
+      "name": "Daniela Ursu",
+      "role": "secretar",
+      "voice": "ioana_low"
+    },
+    {
+      "name": "George Enache",
+      "role": "arhitect-șef",
+      "voice": "mihai_high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Victor Albu",
+      "text": "Bună ziua. Victor Albu, președintele Comisiei de urbanism a Primăriei Orașului Sălcuța. Deschid ședința din 6 mai 2027, în biroul de urbanism."
+    },
+    {
+      "speaker": "Daniela Ursu",
+      "text": "Daniela Ursu, secretar. Toți cei cinci membri ai comisiei sunt prezenți."
+    },
+    {
+      "speaker": "Victor Albu",
+      "text": "Ordinea de zi: unu, avizul pentru parcul de pe strada Morii; doi, cererea pentru o benzinărie lângă școală."
+    },
+    {
+      "speaker": "George Enache",
+      "text": "George Enache, arhitect-șef. Proiectul parcului de pe strada Morii respectă planul urbanistic. Recomand aviz favorabil."
+    },
+    {
+      "speaker": "Victor Albu",
+      "text": "Supun la vot avizul favorabil pentru parc."
+    },
+    {
+      "speaker": "Daniela Ursu",
+      "text": "Cinci voturi pentru. Avizul a fost acordat în unanimitate."
+    },
+    {
+      "speaker": "George Enache",
+      "text": "Benzinăria ar fi la mai puțin de o sută de metri de școală. Regulamentul cere minim două sute de metri."
+    },
+    {
+      "speaker": "Victor Albu",
+      "text": "Supun la vot avizul pentru benzinărie."
+    },
+    {
+      "speaker": "Daniela Ursu",
+      "text": "Zero voturi pentru, cinci împotrivă. Avizul a fost respins."
+    },
+    {
+      "speaker": "George Enache",
+      "text": "Investitorul a spus că ar putea muta proiectul în zona industrială, dar nu a depus încă o cerere nouă."
+    },
+    {
+      "speaker": "Victor Albu",
+      "text": "O vom analiza când vine. Declar ședința închisă."
+    }
+  ],
+  "facts": {
+    "organization": "Comisia de urbanism, Primăria Orașului Sălcuța",
+    "date": "6 mai 2027",
+    "place": "biroul de urbanism",
+    "chair": "Victor Albu",
+    "secretary": "Daniela Ursu",
+    "participants": [
+      "Victor Albu",
+      "Daniela Ursu",
+      "George Enache"
+    ],
+    "agenda": [
+      "Avizul pentru parcul de pe strada Morii",
+      "Cererea pentru o benzinărie lângă școală"
+    ],
+    "decisions": [
+      {
+        "decision": "Aviz favorabil pentru parcul de pe strada Morii",
+        "vote": "5 pentru, unanimitate"
+      },
+      {
+        "decision": "Avizul pentru benzinăria de lângă școală este respins",
+        "vote": "0 pentru, 5 împotrivă"
+      }
+    ],
+    "tasks": [],
+    "not_decided": [
+      "Mutarea benzinăriei în zona industrială (nu există cerere nouă)"
+    ]
+  }
+}

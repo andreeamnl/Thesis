@@ -1,0 +1,487 @@
+<title>Procesul-verbal Local</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: collaboration-app shell. Top bar; left icon rail; meetings list pane; meeting pane with tabs.
+   The "Înregistrare" tab is a dark call stage with speaker tiles, live captions and a bottom control bar. */
+:root {
+  --bg: #eef1ef; --panel: #ffffff; --panel2: #f7f9f8; --ink: #1b2320; --muted: #5f6b66; --line: #dce2de;
+  --accent: #1f6b57; --accent-ink: #ffffff; --accent-soft: #e2efe9;
+  --rec: #c4352b; --rec-soft: #fbe5e2; --warn: #9a5b00; --warn-soft: #fbf0dc; --ok: #2d7a3e;
+  --stage: #161c1a; --stage2: #222a27; --stage-ink: #eef3f0; --stage-muted: #9fb0a8;
+  --s1: #4f8fcf; --s2: #c0628f; --s3: #b89a2e; --s4: #5aa36a;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --doc: "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111614; --panel: #1a201e; --panel2: #151a18; --ink: #e5ebe8; --muted: #98a59f; --line: #2b3431;
+  --accent: #5fbf9f; --accent-ink: #0f1513; --accent-soft: #1f342d; --rec: #ef6a5e; --rec-soft: #3a1f1c;
+  --warn: #f0b860; --warn-soft: #3a2e1a; --ok: #7dcf8e; --stage: #0b0f0e; --stage2: #19201d; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111614; --panel: #1a201e; --panel2: #151a18; --ink: #e5ebe8; --muted: #98a59f; --line: #2b3431;
+  --accent: #5fbf9f; --accent-ink: #0f1513; --accent-soft: #1f342d; --rec: #ef6a5e; --rec-soft: #3a1f1c;
+  --warn: #f0b860; --warn-soft: #3a2e1a; --ok: #7dcf8e; --stage: #0b0f0e; --stage2: #19201d; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+.app { display: grid; grid-template-rows: 48px minmax(0, 1fr); height: 100%; }
+.top { display: flex; align-items: center; gap: 12px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); }
+.top .name { font-family: var(--doc); font-weight: 600; font-size: 16px; white-space: nowrap; }
+.search { flex: 1; max-width: 520px; margin: 0 auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: var(--muted); min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.pill.off { background: var(--accent-soft); color: var(--accent); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 12px; color: #fff; flex: none; }
+
+.body { display: grid; grid-template-columns: 64px 290px minmax(0, 1fr); min-height: 0; }
+.rail { background: var(--panel2); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding-block: 8px; }
+.rail button { width: 56px; border: 0; background: transparent; border-radius: 6px; padding: 7px 0; display: grid; gap: 2px; justify-items: center; font-size: 10px; color: var(--muted); }
+.rail button svg { width: 20px; height: 20px; }
+.rail button.on { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.rail .sp { flex: 1; }
+
+.list { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.list header { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 10px; }
+.list header h2 { font-size: 18px; font-weight: 600; }
+.newwrap { position: relative; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.rec { background: var(--rec); color: #fff; border-color: var(--rec); }
+.menu { position: absolute; right: 0; top: calc(100% + 4px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgb(0 0 0 / .14); padding: 4px; z-index: 5; width: 230px; }
+.menu button { display: flex; width: 100%; gap: 10px; align-items: flex-start; border: 0; background: transparent; padding: 8px 10px; border-radius: 6px; text-align: left; }
+.menu button:hover { background: var(--panel2); }
+.menu small { display: block; color: var(--muted); font-size: 12px; }
+.grp { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: 10px 14px 4px; }
+.items { overflow: auto; flex: 1; padding-bottom: 12px; }
+.item { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 14px; border: 0; background: transparent; width: 100%; text-align: left; border-left: 3px solid transparent; }
+.item:hover { background: var(--panel2); }
+.item.on { background: var(--accent-soft); border-left-color: var(--accent); }
+.item .ic { width: 36px; height: 36px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--muted); font-family: var(--mono); }
+.item b { display: block; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.item small { color: var(--muted); font-size: 12px; }
+.item .tag { font-size: 11px; color: var(--muted); }
+.item .live { color: var(--rec); font-weight: 600; font-size: 11px; display: inline-flex; gap: 4px; align-items: center; }
+
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+.mhead { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 20px 0; padding-right: max(20px, env(safe-area-inset-right, 0px)); display: grid; gap: 8px; }
+.mrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mrow h1 { font-size: 18px; font-weight: 600; }
+.mrow .meta { color: var(--muted); font-size: 12px; }
+.mrow .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; }
+.tabs a { padding: 8px 12px 9px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 500; }
+.tabs a.on { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs a .badge { font-size: 10px; background: var(--rec); color: #fff; border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+.pane { flex: 1; min-height: 0; overflow: auto; }
+
+/* Recording stage */
+.callwrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: 100%; min-height: 520px; }
+.stage { background: var(--stage); color: var(--stage-ink); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px; padding: 16px; min-width: 0; }
+.stagebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.recind { display: inline-flex; align-items: center; gap: 8px; background: rgb(255 255 255 / .08); border-radius: 999px; padding: 4px 12px 4px 10px; font-weight: 600; }
+.recind .dot { color: var(--rec); animation: blink 1.2s infinite; }
+.recind.paused .dot { color: var(--warn); animation: none; }
+@keyframes blink { 50% { opacity: .25; } }
+.timer { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15px; }
+.stagebar .r { margin-left: auto; color: var(--stage-muted); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-height: 0; }
+.tile { background: var(--stage2); border-radius: 10px; display: grid; place-items: center; position: relative; min-height: 130px; border: 2px solid transparent; transition: border-color .2s; }
+.tile.talk { border-color: var(--accent); }
+.tile .av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 20px; color: #fff; }
+.tile .nm { position: absolute; left: 10px; bottom: 8px; font-size: 12px; background: rgb(0 0 0 / .45); border-radius: 4px; padding: 2px 8px; color: var(--stage-ink); }
+.tile .nm.new { color: var(--warn); }
+.tile .lvl { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+.tile .lvl i { width: 3px; background: var(--accent); border-radius: 1px; height: 3px; transition: height .15s; }
+.captions { background: rgb(0 0 0 / .35); border-radius: 8px; padding: 10px 14px; font-size: 15px; min-height: 52px; }
+.captions b { color: var(--stage-muted); font-weight: 500; font-size: 12px; display: block; }
+.wave { width: 100%; height: 40px; display: block; }
+.controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.ctl { background: rgb(255 255 255 / .1); border: 0; color: var(--stage-ink); border-radius: 8px; padding: 8px 12px; display: grid; justify-items: center; gap: 2px; font-size: 11px; min-width: 68px; }
+.ctl svg { width: 20px; height: 20px; }
+.ctl:hover { background: rgb(255 255 255 / .18); }
+.ctl.on { background: var(--stage-ink); color: var(--stage); }
+.ctl.stop { background: var(--rec); color: #fff; }
+.side { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.side header { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.side h3 { font-size: 14px; }
+.feed { overflow: auto; padding: 8px 14px; display: grid; gap: 10px; align-content: start; flex: 1; }
+.fl { display: grid; gap: 1px; }
+.fl .who { font-size: 12px; font-weight: 600; }
+.fl .who time { font-family: var(--mono); font-weight: 400; color: var(--muted); margin-left: 6px; }
+.fl.mark { background: var(--accent-soft); border-radius: 6px; padding: 6px 8px; }
+.fl.mark .who { color: var(--accent); }
+.privacy { border-top: 1px solid var(--line); padding: 10px 14px; font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
+.privacy b { color: var(--ok); }
+
+/* Idle + processing states */
+.center { height: 100%; min-height: 520px; display: grid; place-items: center; padding: 24px; background: var(--stage); color: var(--stage-ink); }
+.startcard { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 440px; }
+.bigrec { width: 88px; height: 88px; border-radius: 50%; border: 0; background: var(--rec); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 8px rgb(255 255 255 / .06); }
+.bigrec svg { width: 34px; height: 34px; }
+.startcard select { background: var(--stage2); border: 1px solid rgb(255 255 255 / .15); color: var(--stage-ink); border-radius: 6px; padding: 6px 10px; }
+.startcard p { margin: 0; color: var(--stage-muted); }
+.proc { display: grid; gap: 10px; width: min(460px, 100%); }
+.prow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; }
+.prow .c { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--stage-muted); }
+.prow.done .c { background: var(--accent); border-color: var(--accent); }
+.prow.run .c { border-color: var(--accent); border-top-color: transparent; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.prow small { color: var(--stage-muted); font-family: var(--mono); }
+@media (prefers-reduced-motion: reduce) { .recind .dot, .prow.run .c { animation: none; } }
+
+/* Transcript + documents */
+.wrapdoc { padding: 20px; padding-right: max(20px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; max-width: 1000px; }
+.spks { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px 3px 4px; }
+.chip .avatar { width: 22px; height: 22px; font-size: 10px; }
+.chip input { border: 0; background: transparent; width: 130px; padding: 2px 6px; border-radius: 999px; }
+.chip input:hover, .chip input:focus { background: var(--panel2); }
+.tr { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; display: grid; }
+.tl { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 8px; border-radius: 6px; }
+.tl:hover { background: var(--panel2); }
+.tl .avatar { width: 30px; height: 30px; font-size: 11px; }
+.tl .h { font-size: 12px; } .tl .h b { font-weight: 600; } .tl .h time { font-family: var(--mono); color: var(--muted); margin-left: 6px; }
+.tl p { margin: 1px 0 0; }
+.low { text-decoration: underline wavy var(--warn); text-underline-offset: 3px; }
+.page { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); font-family: var(--doc); font-size: 15px; line-height: 1.6; padding: 32px 36px; display: grid; gap: 12px; }
+.page h2 { font-size: 22px; text-align: center; font-weight: 600; }
+.page .sub { text-align: center; color: var(--muted); font-family: var(--ui); font-size: 12px; margin-top: -6px; }
+.page h3 { font-family: var(--ui); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 6px; }
+.page [contenteditable] { border-radius: 4px; padding: 1px 3px; margin: -1px -3px; }
+.page [contenteditable]:hover { background: var(--panel2); }
+.page ol, .page ul { margin: 0; padding-left: 22px; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px; margin: 0; }
+.kv dt { font-weight: 600; } .kv dd { margin: 0; }
+.tblw { overflow-x: auto; }
+.page table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.page th, .page td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.page th { font-family: var(--ui); font-size: 12px; background: var(--panel2); }
+.na { background: var(--warn-soft); color: var(--warn); border-radius: 4px; padding: 0 5px; font-family: var(--ui); font-size: 13px; }
+.src { font-family: var(--mono); font-size: 11px; color: var(--accent); text-decoration: none; margin-left: 4px; white-space: nowrap; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; font-family: var(--ui); font-size: 13px; }
+.sign div { border-top: 1px solid var(--ink); padding-top: 6px; }
+.note { background: var(--warn-soft); color: var(--warn); border-radius: var(--r); padding: 10px 12px; font-size: 13px; font-family: var(--ui); }
+.toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); font-size: 13px; z-index: 20; max-width: calc(100% - 32px); }
+
+@media (max-width: 1100px) { .callwrap { grid-template-columns: minmax(0, 1fr); } .side { display: none; } }
+@media (max-width: 860px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .rail, .list { display: none; }
+  .search { display: none; }
+  .mhead { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrapdoc { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .page { padding: 20px 16px; }
+  .tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tile { min-height: 100px; }
+}
+</style>
+
+<div class="app">
+  <div class="top">
+    <span class="name">Procesul-verbal Local</span>
+    <div class="search">Caută în ședințe, transcrieri și documente</div>
+    <span class="pill off"><span class="dot"></span>Offline · 0 conexiuni</span>
+    <span class="avatar" style="background:var(--accent)">AM</span>
+  </div>
+
+  <div class="body">
+    <nav class="rail" aria-label="Navigare">
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>Activitate</button>
+      <button type="button" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Ședințe</button>
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Documente</button>
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Șabloane</button>
+      <span class="sp"></span>
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Setări</button>
+    </nav>
+
+    <aside class="list">
+      <header>
+        <h2>Ședințe</h2>
+        <div class="newwrap">
+          <button class="btn primary" id="newbtn" type="button" aria-haspopup="menu">+ Nouă ▾</button>
+          <div class="menu" id="newmenu" hidden role="menu">
+            <button type="button" data-act="record" role="menuitem"><span style="color:var(--rec)">●</span><span><b>Înregistrează acum</b><small>Pornește microfonul și transcrie live</small></span></button>
+            <button type="button" data-act="upload" role="menuitem"><span>⇪</span><span><b>Încarcă o înregistrare</b><small>WAV, MP3, M4A, FLAC</small></span></button>
+          </div>
+        </div>
+      </header>
+      <div class="items">
+        <div class="grp">Azi</div>
+        <button class="item on" type="button"><span class="ic">CF</span><span><b>Consiliul facultății</b><small>10 dec · 4 participanți</small></span><span class="live" id="listlive"><span class="dot"></span>REC</span></button>
+        <div class="grp">Săptămâna aceasta</div>
+        <button class="item" type="button"><span class="ic">CB</span><span><b>Comisia de buget</b><small>8 dec · 1 h 12 min</small></span><span class="tag">PV</span></button>
+        <button class="item" type="button"><span class="ic">SC</span><span><b>Ședința de catedră</b><small>8 dec · 38 min</small></span><span class="tag">Minută</span></button>
+        <div class="grp">Mai vechi</div>
+        <button class="item" type="button"><span class="ic">LF</span><span><b>Planificare proiect LFAF</b><small>18 nov · 22 min</small></span><span class="tag">Minută</span></button>
+        <button class="item" type="button"><span class="ic">CS</span><span><b>Consiliul studenților</b><small>11 nov · 51 min</small></span><span class="tag">PV</span></button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="mhead">
+        <div class="mrow">
+          <h1>Consiliul facultății</h1>
+          <span class="meta">10 decembrie 2026 · Sala 3-12</span>
+          <div class="acts">
+            <button class="btn" type="button" id="exportbtn">Exportă .docx</button>
+            <button class="btn rec" type="button" id="headrec">■ Oprește înregistrarea</button>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Secțiuni ședință">
+          <a href="#inregistrare" data-tab="inregistrare">Înregistrare<span class="badge" id="tabbadge">LIVE</span></a>
+          <a href="#transcriere" data-tab="transcriere">Transcriere</a>
+          <a href="#minuta" data-tab="minuta">Minută</a>
+          <a href="#proces-verbal" data-tab="proces-verbal">Proces-verbal</a>
+        </nav>
+      </div>
+
+      <div class="pane">
+        <!-- RECORDING -->
+        <div id="t-inregistrare" hidden>
+          <div class="callwrap" id="live" >
+            <div class="stage">
+              <div class="stagebar">
+                <span class="recind" id="recind"><span class="dot"></span><span id="recword">Înregistrare</span> <span class="timer" id="timer">16:04</span></span>
+                <div class="r"><span>Microfon: MacBook Air</span><span>Whisper turbo · română</span><span>RAM 2,3 / 8 GB</span></div>
+              </div>
+              <div class="tiles" id="tiles"></div>
+              <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+              <div class="captions" id="captions"><b>prof. Ionescu</b>Propunerea este ca examenele să înceapă pe 12 ianuarie.</div>
+              <div class="controls">
+                <button class="ctl" type="button" id="mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Microfon</span></button>
+                <button class="ctl" type="button" id="pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pauză</span></button>
+                <button class="ctl" type="button" id="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Marchează decizie</span></button>
+                <button class="ctl" type="button" id="task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Marchează sarcină</span></button>
+                <button class="ctl on" type="button" id="cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></svg><span>Subtitrări</span></button>
+                <button class="ctl stop" type="button" id="stop"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Oprește</span></button>
+              </div>
+            </div>
+            <aside class="side">
+              <header><h3>Transcriere live</h3><span class="pill off"><span class="dot"></span>local</span></header>
+              <div class="feed" id="feed"></div>
+              <div class="privacy"><span><b>●</b> Audio-ul nu părăsește acest calculator.</span><span>Fișier: ~/Ședințe/2026-12-10_consiliu.wav</span></div>
+            </aside>
+          </div>
+
+          <div class="center" id="idle" hidden>
+            <div class="startcard">
+              <button class="bigrec" type="button" id="startrec" aria-label="Începe înregistrarea"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg></button>
+              <h2>Începe înregistrarea</h2>
+              <p>Transcrierea apare live. La final, documentul se generează automat.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+                <select id="mic" aria-label="Microfon"><option>Microfon: MacBook Air</option><option>Microfon: căști USB</option></select>
+                <select id="tpl" aria-label="Document"><option>Document: Minută</option><option>Document: Proces-verbal</option><option>Document: ambele</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="center" id="proc" hidden>
+            <div class="startcard">
+              <h2>Se pregătesc documentele</h2>
+              <p>Înregistrare de 47 min. Poți lucra în altă ședință între timp.</p>
+              <div class="proc" id="procrows"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRANSCRIPT -->
+        <div id="t-transcriere" hidden>
+          <div class="wrapdoc">
+            <div class="spks" id="spks"></div>
+            <div class="tr" id="tr"></div>
+          </div>
+        </div>
+
+        <!-- MINUTES -->
+        <div id="t-minuta" hidden>
+          <div class="wrapdoc">
+            <div class="page">
+              <h2 contenteditable="true">Minuta ședinței Consiliului facultății</h2>
+              <div class="sub">Generat local · whisper-turbo + gemma3:4b · click pe text pentru a edita</div>
+              <dl class="kv"><dt>Data</dt><dd contenteditable="true">10 decembrie 2026</dd><dt>Locul</dt><dd contenteditable="true">Sala 3-12</dd><dt>Participanți</dt><dd class="parts" contenteditable="true"></dd></dl>
+              <h3>Rezumat</h3>
+              <p contenteditable="true">Consiliul a aprobat calendarul sesiunii de iarnă, cu examene între 12 și 31 ianuarie. Redistribuirea creditelor ECTS la master a fost amânată pentru ședința din ianuarie. S-a anunțat termenul pentru temele de licență.</p>
+              <h3>Decizii</h3>
+              <ol><li contenteditable="true">Sesiunea de iarnă: 12–31 ianuarie 2027. Adoptat în unanimitate.<a class="src" href="#transcriere">[12:40]</a></li><li contenteditable="true">Decizia privind creditele ECTS se amână pentru ianuarie.<a class="src" href="#transcriere">[17:15]</a></li></ol>
+              <h3>Sarcini</h3>
+              <div class="tblw"><table><thead><tr><th>Sarcină</th><th>Responsabil</th><th>Termen</th></tr></thead><tbody>
+                <tr><td contenteditable="true">Publicarea calendarului pe site<a class="src" href="#transcriere">[14:02]</a></td><td contenteditable="true">conf. Rusu</td><td contenteditable="true">15 decembrie</td></tr>
+                <tr><td contenteditable="true">Propunere nouă de distribuire ECTS<a class="src" href="#transcriere">[17:15]</a></td><td contenteditable="true">lect. Ceban</td><td><span class="na">nespecificat</span></td></tr>
+              </tbody></table></div>
+              <div class="note">1 câmp nu a fost menționat în ședință și este marcat „nespecificat”.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROCES-VERBAL -->
+        <div id="t-proces-verbal" hidden>
+          <div class="wrapdoc">
+            <div class="page">
+              <h2 contenteditable="true">PROCES-VERBAL</h2>
+              <div class="sub">al ședinței Consiliului facultății din 10 decembrie 2026</div>
+              <dl class="kv"><dt>Președinte</dt><dd contenteditable="true">prof. Ionescu (decan)</dd><dt>Secretar</dt><dd><span class="na">nespecificat</span></dd><dt>Prezenți</dt><dd class="parts" contenteditable="true"></dd></dl>
+              <h3>Ordinea de zi</h3>
+              <ol><li contenteditable="true">Calendarul sesiunii de iarnă</li><li contenteditable="true">Creditele ECTS la programul de master</li><li contenteditable="true">Diverse: temele de licență</li></ol>
+              <h3>Hotărâri adoptate</h3>
+              <div class="tblw"><table><thead><tr><th>Hotărâre</th><th>Rezultatul votului</th></tr></thead><tbody>
+                <tr><td contenteditable="true">Se aprobă calendarul sesiunii de iarnă, 12–31 ianuarie 2027.<a class="src" href="#transcriere">[12:40]</a></td><td contenteditable="true">unanimitate</td></tr>
+              </tbody></table></div>
+              <div class="sign"><div>Președinte</div><div>Secretar</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const spk = [
+  { n: "prof. Ionescu", c: "var(--s1)" },
+  { n: "conf. Rusu", c: "var(--s2)" },
+  { n: "lect. Ceban", c: "var(--s3)" },
+  { n: "Vorbitor 4", c: "var(--s4)", fresh: true },
+];
+const lines = [
+  ["12:31", 0, "Trecem la punctul trei, calendarul sesiunii de iarnă."],
+  ["12:40", 0, "Propunerea este ca examenele să înceapă pe 12 ianuarie și să se încheie pe 31. Obiecții? Nu. Considerăm adoptat în unanimitate.", "dec"],
+  ["13:05", 1, "Aș adăuga că restanțele ar trebui programate în prima săptămână din februarie."],
+  ["13:22", 2, "Sunt de acord, dar trebuie să verificăm sălile pentru anul întâi."],
+  ["14:02", 0, "Doamna conferențiar Rusu, vă rog să publicați calendarul pe site până pe 15 decembrie.", "task"],
+  ["14:10", 1, "Da, se poate."],
+  ["16:04", 3, "Referitor la creditele ECTS de la master, am pregătit o variantă cu 30 de credite pe semestru.", "low"],
+];
+const initials = n => n.replace(/^(prof|conf|lect)\.\s*/, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+let talking = 3;
+
+function renderTiles() {
+  document.getElementById("tiles").innerHTML = spk.map((s, i) =>
+    `<div class="tile${i === talking ? " talk" : ""}"><div class="av" style="background:${s.c}">${initials(s.n)}</div><span class="nm${s.fresh ? " new" : ""}">${s.n}${s.fresh ? " · nou detectat" : ""}</span><span class="lvl">${"<i></i>".repeat(4)}</span></div>`).join("");
+}
+function renderFeed() {
+  document.getElementById("feed").innerHTML = lines.map(([t, s, x, k]) =>
+    `<div class="fl${k === "dec" || k === "task" ? " mark" : ""}"><span class="who" style="color:${k === "dec" || k === "task" ? "" : spk[s].c}">${k === "dec" ? "★ Decizie · " : k === "task" ? "✓ Sarcină · " : ""}${spk[s].n}<time>${t}</time></span><span>${x}</span></div>`).join("");
+  const f = document.getElementById("feed"); f.scrollTop = f.scrollHeight;
+}
+function renderTranscript() {
+  document.getElementById("spks").innerHTML = spk.map((s, i) =>
+    `<span class="chip"><span class="avatar" style="background:${s.c}">${initials(s.n)}</span><input id="sp${i}" value="${s.n}" aria-label="Nume vorbitor ${i + 1}"></span>`).join("");
+  renderLinesOnly();
+}
+function renderLinesOnly() {
+  document.getElementById("tr").innerHTML = lines.map(([t, s, x, k]) =>
+    `<div class="tl"><span class="avatar" style="background:${spk[s].c}">${initials(spk[s].n)}</span><div><div class="h"><b>${spk[s].n}</b><time>${t}</time></div><p>${k === "low" ? x.replace("30 de credite", '<span class="low" title="Încredere scăzută">30 de credite</span>') : x}</p></div></div>`).join("");
+  document.querySelectorAll(".parts").forEach(p => p.textContent = spk.map(s => s.n).join(", "));
+}
+document.getElementById("spks").addEventListener("input", e => {
+  const i = +e.target.id.slice(2); spk[i].n = e.target.value || `Vorbitor ${i + 1}`; spk[i].fresh = false;
+  renderLinesOnly(); renderTiles(); renderFeed();
+});
+renderTiles(); renderFeed(); renderTranscript();
+
+// Recording state machine (simulated)
+let state = "rec", secs = 964, tick;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const captionsPool = [
+  [3, "Problema e că la opționale am rămâne cu prea puține ore de laborator."],
+  [0, "Atunci propun să nu votăm azi. Revenim în ianuarie cu o propunere nouă."],
+  [2, "Pot pregăti eu varianta nouă până la următoarea ședință."],
+];
+let ci = 0;
+function fmt(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function loop() {
+  if (state !== "rec") return;
+  secs++; document.getElementById("timer").textContent = fmt(secs);
+  if (secs % 4 === 0) {
+    const [s, x] = captionsPool[ci % captionsPool.length]; ci++;
+    talking = s; renderTiles();
+    document.getElementById("captions").innerHTML = `<b>${spk[s].n}</b>${x}`;
+    if (ci <= captionsPool.length) { lines.push([fmt(secs), s, x]); renderFeed(); renderLinesOnly(); }
+  }
+  document.querySelectorAll(".tile.talk .lvl i").forEach(i => i.style.height = (3 + Math.random() * 11) + "px");
+}
+function setState(s) {
+  state = s;
+  const v = location.hash.slice(1) || "inregistrare";
+  document.getElementById("live").hidden = !(s === "rec" || s === "paused");
+  document.getElementById("idle").hidden = s !== "idle";
+  document.getElementById("proc").hidden = s !== "proc";
+  const ri = document.getElementById("recind");
+  ri.classList.toggle("paused", s === "paused");
+  document.getElementById("recword").textContent = s === "paused" ? "În pauză" : "Înregistrare";
+  document.querySelector("#pause span").textContent = s === "paused" ? "Continuă" : "Pauză";
+  document.getElementById("pause").classList.toggle("on", s === "paused");
+  const live = s === "rec" || s === "paused";
+  document.getElementById("tabbadge").hidden = !live;
+  document.getElementById("listlive").hidden = !live;
+  const hb = document.getElementById("headrec");
+  hb.textContent = live ? "■ Oprește înregistrarea" : "● Înregistrează";
+  hb.className = live ? "btn rec" : "btn rec";
+}
+clearInterval(tick); tick = setInterval(loop, reduce ? 1000 : 1000);
+
+let tt;
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+
+function stopRec() {
+  setState("proc");
+  const steps = [["Transcriere finală", "0:41"], ["Identificarea vorbitorilor", "2:30"], ["Redactarea minutei", "3:10"], ["Redactarea procesului-verbal", "3:05"], ["Fișiere Word", "0:02"]];
+  let k = 0;
+  const draw = () => document.getElementById("procrows").innerHTML = steps.map(([n, t], i) =>
+    `<div class="prow ${i < k ? "done" : i === k ? "run" : ""}"><span class="c"></span><span>${n}</span><small>${i < k ? t : i === k ? "…" : ""}</small></div>`).join("");
+  draw();
+  const iv = setInterval(() => { k++; draw(); if (k > steps.length) { clearInterval(iv); toast("Gata: minuta și procesul-verbal sunt gata de revizuit"); location.hash = "minuta"; setState("idle"); } }, reduce ? 300 : 900);
+}
+function startRec() { secs = 0; ci = 0; document.getElementById("timer").textContent = "00:00"; setState("rec"); location.hash = "inregistrare"; toast("Înregistrarea a pornit. Totul rămâne pe acest calculator."); }
+
+document.getElementById("stop").addEventListener("click", stopRec);
+document.getElementById("headrec").addEventListener("click", () => (state === "rec" || state === "paused") ? stopRec() : startRec());
+document.getElementById("startrec").addEventListener("click", startRec);
+document.getElementById("pause").addEventListener("click", () => setState(state === "paused" ? "rec" : "paused"));
+document.getElementById("mute").addEventListener("click", e => { e.currentTarget.classList.toggle("on"); toast(e.currentTarget.classList.contains("on") ? "Microfon oprit" : "Microfon pornit"); });
+document.getElementById("cc").addEventListener("click", e => { e.currentTarget.classList.toggle("on"); document.getElementById("captions").hidden = !e.currentTarget.classList.contains("on"); });
+document.getElementById("mark").addEventListener("click", () => { lines.push([fmt(secs), talking, "Moment marcat manual ca decizie.", "dec"]); renderFeed(); toast("Decizie marcată la " + fmt(secs) + ". Va apărea în minută."); });
+document.getElementById("task").addEventListener("click", () => { lines.push([fmt(secs), talking, "Moment marcat manual ca sarcină.", "task"]); renderFeed(); toast("Sarcină marcată la " + fmt(secs) + "."); });
+document.getElementById("exportbtn").addEventListener("click", () => toast("Salvat: 2026-12-10_Consiliul_facultatii.docx (demo)"));
+const nb = document.getElementById("newbtn"), nm = document.getElementById("newmenu");
+nb.addEventListener("click", () => nm.hidden = !nm.hidden);
+nm.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; nm.hidden = true;
+  if (b.dataset.act === "record") { setState("idle"); location.hash = "inregistrare"; } else toast("Alege fișierul audio (demo)"); });
+document.addEventListener("click", e => { if (!e.target.closest(".newwrap")) nm.hidden = true; });
+
+// Waveform
+(function () {
+  const c = document.getElementById("wave"), ctx = c.getContext("2d"); let off = 0;
+  function draw() {
+    const w = c.width = c.clientWidth * 2 || 600, h = c.height = 80;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#5fbf9f";
+    for (let x = 0; x < w; x += 6) {
+      const amp = state === "rec" ? (0.15 + 0.85 * Math.abs(Math.sin((x + off) / 37) * Math.cos((x - off) / 91))) : 0.05;
+      const a = amp * h * 0.9; ctx.fillRect(x, (h - a) / 2, 3, Math.max(2, a));
+    }
+    off += 8;
+  }
+  draw(); if (!reduce) setInterval(draw, 120);
+})();
+
+// Tabs
+const tabs = ["inregistrare", "transcriere", "minuta", "proces-verbal"];
+function show() {
+  const v = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inregistrare";
+  tabs.forEach(t => document.getElementById("t-" + t).hidden = t !== v);
+  document.querySelectorAll("[data-tab]").forEach(a => a.classList.toggle("on", a.dataset.tab === v));
+}
+window.addEventListener("hashchange", show);
+setState("rec"); show();
+</script>

@@ -25,6 +25,9 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
+    "num2words>=0.5.14",
+    "piper-tts>=1.9.0",
     "pyarrow>=26.0.1",
     "pytest>=9.2.0",
+    "transformers>=5.27.0",
 ]

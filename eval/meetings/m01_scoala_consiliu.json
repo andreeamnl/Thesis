@@ -1,0 +1,44 @@
+{
+  "template": "minutes",
+  "title": "Consiliul profesoral, Școala Gimnazială nr. 5",
+  "speakers": [
+    {"name": "Elena Marin", "role": "directoare", "voice": "ioana"},
+    {"name": "Andrei Pop", "role": "profesor de informatică", "voice": "mihai"},
+    {"name": "Cristina Dobre", "role": "profesoară de română", "voice": "ioana_low"}
+  ],
+  "turns": [
+    {"speaker": "Elena Marin", "text": "Bună ziua tuturor. Sunt Elena Marin și deschid ședința consiliului profesoral de astăzi, 14 ianuarie 2027. Avem două puncte: laboratorul de informatică și olimpiada de limba română."},
+    {"speaker": "Andrei Pop", "text": "Mulțumesc, doamna directoare. În laboratorul de informatică, șase calculatoare nu mai pornesc. Elevii lucrează câte doi la un calculator."},
+    {"speaker": "Elena Marin", "text": "Am înțeles. Avem în buget aproximativ cincisprezece mii de lei pentru echipamente anul acesta."},
+    {"speaker": "Cristina Dobre", "text": "Poate ar trebui să cumpărăm și tablete pentru toate clasele, am văzut că alte școli au făcut asta."},
+    {"speaker": "Elena Marin", "text": "Tabletele nu intră în bugetul de anul acesta, discutăm despre ele altă dată. Pentru laborator însă, propun să înlocuim cele șase calculatoare. Sunteți de acord?"},
+    {"speaker": "Andrei Pop", "text": "Da, sunt de acord."},
+    {"speaker": "Cristina Dobre", "text": "Și eu sunt de acord."},
+    {"speaker": "Elena Marin", "text": "Bine, am decis: înlocuim cele șase calculatoare din laborator. Andrei, te rog să ceri trei oferte de preț până pe 25 ianuarie."},
+    {"speaker": "Andrei Pop", "text": "Sigur, mă ocup eu de oferte."},
+    {"speaker": "Elena Marin", "text": "Al doilea punct, olimpiada de limba română. Cristina, cum stăm?"},
+    {"speaker": "Cristina Dobre", "text": "Faza pe școală va avea loc pe 7 februarie. Avem doisprezece elevi înscriși, mai mulți decât anul trecut."},
+    {"speaker": "Cristina Dobre", "text": "Am nevoie de încă un profesor în comisia de evaluare."},
+    {"speaker": "Andrei Pop", "text": "Din păcate eu am ore toată ziua pe 7 februarie, nu pot."},
+    {"speaker": "Elena Marin", "text": "Atunci voi face eu parte din comisie. Cristina, te rog să pregătești subiectele până pe 31 ianuarie."},
+    {"speaker": "Cristina Dobre", "text": "De acord, le pregătesc."},
+    {"speaker": "Andrei Pop", "text": "Apropo, am auzit că inspectoratul schimbă programa de informatică de anul viitor, dar încă nu e nimic oficial."},
+    {"speaker": "Elena Marin", "text": "Vom vedea când apare ceva oficial. Vă mulțumesc, închidem ședința."}
+  ],
+  "facts": {
+    "date": "14 ianuarie 2027",
+    "participants": ["Elena Marin", "Andrei Pop", "Cristina Dobre"],
+    "decisions": [
+      "Se înlocuiesc cele șase calculatoare defecte din laboratorul de informatică",
+      "Elena Marin face parte din comisia de evaluare a olimpiadei"
+    ],
+    "tasks": [
+      {"task": "Cere trei oferte de preț pentru calculatoare", "owner": "Andrei Pop", "deadline": "25 ianuarie"},
+      {"task": "Pregătește subiectele pentru olimpiadă", "owner": "Cristina Dobre", "deadline": "31 ianuarie"}
+    ],
+    "not_decided": [
+      "Cumpărarea de tablete pentru toate clasele (amânată)",
+      "Schimbarea programei de informatică (zvon, nimic oficial)"
+    ]
+  }
+}

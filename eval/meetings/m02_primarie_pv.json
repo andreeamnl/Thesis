@@ -1,0 +1,44 @@
+{
+  "template": "proces_verbal",
+  "title": "Ședința Consiliului Local al comunei Valea Mare",
+  "speakers": [
+    {"name": "Gheorghe Ionescu", "role": "președinte de ședință", "voice": "mihai"},
+    {"name": "Maria Stan", "role": "secretar", "voice": "ioana"},
+    {"name": "Vasile Munteanu", "role": "consilier", "voice": "mihai_high"},
+    {"name": "Ana Rusu", "role": "consilier", "voice": "mms"}
+  ],
+  "turns": [
+    {"speaker": "Gheorghe Ionescu", "text": "Bună seara. Declar deschisă ședința ordinară a Consiliului Local al comunei Valea Mare, astăzi, 3 martie 2027, în sala de ședințe a primăriei. Sunt Gheorghe Ionescu și voi conduce ședința."},
+    {"speaker": "Maria Stan", "text": "Eu sunt Maria Stan, secretarul comunei. Sunt prezenți nouă consilieri din unsprezece, deci ședința este statutară."},
+    {"speaker": "Gheorghe Ionescu", "text": "Ordinea de zi are două puncte. Primul, aprobarea reparației drumului comunal spre satul Lunca. Al doilea, organizarea zilelor comunei."},
+    {"speaker": "Vasile Munteanu", "text": "Sunt Vasile Munteanu. Drumul spre Lunca are gropi mari după iarnă. Costul estimat al reparației este de o sută douăzeci de mii de lei, din bugetul local."},
+    {"speaker": "Ana Rusu", "text": "Ana Rusu aici. Susțin reparația, oamenii din Lunca se plâng de luni de zile."},
+    {"speaker": "Gheorghe Ionescu", "text": "Supun la vot proiectul de hotărâre privind reparația drumului spre Lunca. Cine este pentru?"},
+    {"speaker": "Maria Stan", "text": "Nouă voturi pentru, niciun vot împotrivă, nicio abținere. Hotărârea a fost adoptată."},
+    {"speaker": "Gheorghe Ionescu", "text": "Trecem la punctul doi, zilele comunei."},
+    {"speaker": "Ana Rusu", "text": "Propun să organizăm zilele comunei pe 15 și 16 august, cu un buget de treizeci de mii de lei."},
+    {"speaker": "Vasile Munteanu", "text": "Eu cred că treizeci de mii este prea mult. Aș propune douăzeci de mii."},
+    {"speaker": "Gheorghe Ionescu", "text": "Supun la vot propunerea doamnei Rusu, cu treizeci de mii de lei."},
+    {"speaker": "Maria Stan", "text": "Patru voturi pentru, cinci împotrivă. Propunerea nu a fost adoptată."},
+    {"speaker": "Gheorghe Ionescu", "text": "Atunci amânăm acest punct pentru ședința următoare, cu un buget revizuit."},
+    {"speaker": "Vasile Munteanu", "text": "Aș vrea să menționez că și la școala din Lunca e nevoie de un acoperiș nou, dar asta e o discuție pentru la anul."},
+    {"speaker": "Gheorghe Ionescu", "text": "Notat. Declar închisă ședința."}
+  ],
+  "facts": {
+    "organization": "Consiliul Local al comunei Valea Mare",
+    "date": "3 martie 2027",
+    "place": "sala de ședințe a primăriei",
+    "chair": "Gheorghe Ionescu",
+    "secretary": "Maria Stan",
+    "participants": ["Gheorghe Ionescu", "Maria Stan", "Vasile Munteanu", "Ana Rusu"],
+    "agenda": ["Reparația drumului comunal spre satul Lunca", "Organizarea zilelor comunei"],
+    "decisions": [
+      {"decision": "Se aprobă reparația drumului comunal spre satul Lunca, 120.000 lei din bugetul local", "vote": "9 pentru, 0 împotrivă, 0 abțineri"}
+    ],
+    "tasks": [],
+    "not_decided": [
+      "Zilele comunei pe 15-16 august cu 30.000 lei (respinsă: 4 pentru, 5 împotrivă; amânată)",
+      "Acoperiș nou la școala din Lunca (doar menționat, pentru la anul)"
+    ]
+  }
+}

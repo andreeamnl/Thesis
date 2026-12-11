@@ -1,0 +1,100 @@
+{
+  "template": "minutes",
+  "title": "Întâlnirea grupului de cercetare, laboratorul de bioinformatică",
+  "speakers": [
+    {
+      "name": "Paula Constantin",
+      "role": "conducătoare de grup",
+      "voice": "ioana"
+    },
+    {
+      "name": "Ionuț Vasilescu",
+      "role": "doctorand",
+      "voice": "mihai"
+    },
+    {
+      "name": "Diana Tudose",
+      "role": "doctorandă",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Paula Constantin",
+      "text": "Bună. Paula Constantin. Azi, 9 mai, vorbim despre articolul pentru conferință și despre serverul de calcul."
+    },
+    {
+      "speaker": "Ionuț Vasilescu",
+      "text": "Ionuț Vasilescu. Experimentele pe setul de date mare au durat patru zile și s-au oprit din lipsă de memorie."
+    },
+    {
+      "speaker": "Diana Tudose",
+      "text": "Diana Tudose. Termenul limită pentru conferință este 1 iunie."
+    },
+    {
+      "speaker": "Paula Constantin",
+      "text": "Trimitem articolul la conferință. Diana, scrie te rog secțiunea de rezultate până pe 20 mai."
+    },
+    {
+      "speaker": "Diana Tudose",
+      "text": "Da, mă apuc de mâine."
+    },
+    {
+      "speaker": "Ionuț Vasilescu",
+      "text": "Eu aș vrea să trimitem și la o revistă, în paralel."
+    },
+    {
+      "speaker": "Paula Constantin",
+      "text": "Nu, nu trimitem același articol în două locuri, nu este etic."
+    },
+    {
+      "speaker": "Ionuț Vasilescu",
+      "text": "Atunci rulez din nou experimentele pe o parte din date, ca să încapă în memorie."
+    },
+    {
+      "speaker": "Paula Constantin",
+      "text": "Bine. Și eu cer departamentului bani pentru un server nou."
+    },
+    {
+      "speaker": "Diana Tudose",
+      "text": "Am auzit că universitatea va avea un cluster nou anul viitor."
+    },
+    {
+      "speaker": "Paula Constantin",
+      "text": "Poate, dar nu ne bazăm pe asta. Gata pentru azi."
+    }
+  ],
+  "facts": {
+    "date": "9 mai",
+    "participants": [
+      "Paula Constantin",
+      "Ionuț Vasilescu",
+      "Diana Tudose"
+    ],
+    "decisions": [
+      "Articolul se trimite la conferință",
+      "Articolul nu se trimite în paralel la o revistă"
+    ],
+    "tasks": [
+      {
+        "task": "Scrie secțiunea de rezultate",
+        "owner": "Diana Tudose",
+        "deadline": "20 mai"
+      },
+      {
+        "task": "Rulează din nou experimentele pe o parte din date",
+        "owner": "Ionuț Vasilescu",
+        "deadline": null
+      },
+      {
+        "task": "Cere departamentului bani pentru un server nou",
+        "owner": "Paula Constantin",
+        "deadline": null
+      }
+    ],
+    "not_decided": [
+      "Trimiterea în paralel la o revistă (respinsă)",
+      "Cluster nou la universitate (zvon)"
+    ]
+  }
+}

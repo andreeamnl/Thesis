@@ -1,0 +1,107 @@
+{
+  "template": "proces_verbal",
+  "title": "Ședința Consiliului Departamentului de Informatică",
+  "speakers": [
+    {
+      "name": "Constantin Dragomir",
+      "role": "director de departament",
+      "voice": "mihai"
+    },
+    {
+      "name": "Roxana Manea",
+      "role": "secretar",
+      "voice": "ioana"
+    },
+    {
+      "name": "Lucian Petcu",
+      "role": "conferențiar",
+      "voice": "mihai_high"
+    },
+    {
+      "name": "Silvia Moldovan",
+      "role": "lector",
+      "voice": "mms"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Constantin Dragomir",
+      "text": "Bună ziua. Deschid ședința Consiliului Departamentului de Informatică al Universității de Vest, astăzi, 18 iunie 2027, în sala A12. Sunt Constantin Dragomir, directorul departamentului."
+    },
+    {
+      "speaker": "Roxana Manea",
+      "text": "Roxana Manea, secretar. Sunt prezenți doisprezece membri din cincisprezece. Cvorumul este întrunit."
+    },
+    {
+      "speaker": "Constantin Dragomir",
+      "text": "Pe ordinea de zi avem: unu, aprobarea comisiilor de licență; doi, introducerea unui curs opțional de inteligență artificială."
+    },
+    {
+      "speaker": "Lucian Petcu",
+      "text": "Lucian Petcu. Propun două comisii de licență, cu examenul pe 2 și 3 iulie."
+    },
+    {
+      "speaker": "Constantin Dragomir",
+      "text": "Supun la vot componența comisiilor de licență."
+    },
+    {
+      "speaker": "Roxana Manea",
+      "text": "Doisprezece voturi pentru. Unanimitate. Comisiile au fost aprobate."
+    },
+    {
+      "speaker": "Silvia Moldovan",
+      "text": "Silvia Moldovan. Propun un curs opțional de inteligență artificială pentru anul trei, din toamnă."
+    },
+    {
+      "speaker": "Lucian Petcu",
+      "text": "Susțin, dar avem nevoie de un laborator dotat."
+    },
+    {
+      "speaker": "Constantin Dragomir",
+      "text": "Supun la vot introducerea cursului opțional de inteligență artificială."
+    },
+    {
+      "speaker": "Roxana Manea",
+      "text": "Zece voturi pentru, două abțineri. Propunerea a fost adoptată."
+    },
+    {
+      "speaker": "Silvia Moldovan",
+      "text": "Aș propune și să mutăm sesiunea de restanțe în septembrie, dar putem discuta altă dată."
+    },
+    {
+      "speaker": "Constantin Dragomir",
+      "text": "Da, rămâne pentru ședința viitoare. Declar ședința închisă."
+    }
+  ],
+  "facts": {
+    "organization": "Departamentul de Informatică, Universitatea de Vest",
+    "date": "18 iunie 2027",
+    "place": "sala A12",
+    "chair": "Constantin Dragomir",
+    "secretary": "Roxana Manea",
+    "participants": [
+      "Constantin Dragomir",
+      "Roxana Manea",
+      "Lucian Petcu",
+      "Silvia Moldovan"
+    ],
+    "agenda": [
+      "Aprobarea comisiilor de licență",
+      "Introducerea unui curs opțional de inteligență artificială"
+    ],
+    "decisions": [
+      {
+        "decision": "Se aprobă componența celor două comisii de licență, examen pe 2 și 3 iulie",
+        "vote": "12 pentru, unanimitate"
+      },
+      {
+        "decision": "Se introduce cursul opțional de inteligență artificială pentru anul trei, din toamnă",
+        "vote": "10 pentru, 2 abțineri"
+      }
+    ],
+    "tasks": [],
+    "not_decided": [
+      "Mutarea sesiunii de restanțe în septembrie (amânată pentru ședința viitoare)"
+    ]
+  }
+}

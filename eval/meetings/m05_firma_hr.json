@@ -1,0 +1,91 @@
+{
+  "template": "minutes",
+  "title": "Ședință resurse umane, Tehnoserv SRL",
+  "speakers": [
+    {
+      "name": "Adrian Stoica",
+      "role": "director general",
+      "voice": "mihai"
+    },
+    {
+      "name": "Monica Vlad",
+      "role": "manager resurse umane",
+      "voice": "ioana_low"
+    },
+    {
+      "name": "Sorin Dinu",
+      "role": "contabil",
+      "voice": "mihai_high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Adrian Stoica",
+      "text": "Bună dimineața. Adrian Stoica. Avem de discutat angajările și bonusurile de final de an."
+    },
+    {
+      "speaker": "Monica Vlad",
+      "text": "Monica Vlad, resurse umane. Avem două posturi libere în departamentul de vânzări de la 1 octombrie."
+    },
+    {
+      "speaker": "Sorin Dinu",
+      "text": "Sorin Dinu, contabilitate. Bugetul permite angajarea unei singure persoane până la sfârșitul anului."
+    },
+    {
+      "speaker": "Adrian Stoica",
+      "text": "Atunci angajăm o singură persoană acum, iar al doilea post rămâne liber până în martie."
+    },
+    {
+      "speaker": "Monica Vlad",
+      "text": "Am înțeles. Public anunțul pentru post mâine."
+    },
+    {
+      "speaker": "Sorin Dinu",
+      "text": "Pentru bonusuri, propunerea mea este de cinci la sută din salariu pentru toți angajații."
+    },
+    {
+      "speaker": "Adrian Stoica",
+      "text": "Nu, cinci la sută e prea mult anul acesta. Revenim la bonusuri în ședința din decembrie, după ce vedem cifrele pe noiembrie."
+    },
+    {
+      "speaker": "Sorin Dinu",
+      "text": "Bine. Vă trimit cifrele pe noiembrie până pe 5 decembrie."
+    },
+    {
+      "speaker": "Monica Vlad",
+      "text": "Unii colegi întreabă și de lucrul de acasă două zile pe săptămână."
+    },
+    {
+      "speaker": "Adrian Stoica",
+      "text": "Despre asta nu discutăm acum. Mulțumesc."
+    }
+  ],
+  "facts": {
+    "date": null,
+    "participants": [
+      "Adrian Stoica",
+      "Monica Vlad",
+      "Sorin Dinu"
+    ],
+    "decisions": [
+      "Se angajează o singură persoană acum în vânzări; al doilea post rămâne liber până în martie",
+      "Bonusurile se discută în ședința din decembrie"
+    ],
+    "tasks": [
+      {
+        "task": "Publică anunțul pentru postul din vânzări",
+        "owner": "Monica Vlad",
+        "deadline": "mâine"
+      },
+      {
+        "task": "Trimite cifrele pe noiembrie",
+        "owner": "Sorin Dinu",
+        "deadline": "5 decembrie"
+      }
+    ],
+    "not_decided": [
+      "Bonus de 5% din salariu pentru toți angajații (respins)",
+      "Lucru de acasă două zile pe săptămână (nediscutat)"
+    ]
+  }
+}

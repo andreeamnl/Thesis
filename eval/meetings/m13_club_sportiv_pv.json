@@ -1,0 +1,101 @@
+{
+  "template": "proces_verbal",
+  "title": "Adunarea generală a Clubului Sportiv Delta",
+  "speakers": [
+    {
+      "name": "Ion Tănase",
+      "role": "președinte",
+      "voice": "mihai"
+    },
+    {
+      "name": "Carmen Voicu",
+      "role": "secretar",
+      "voice": "ioana_low"
+    },
+    {
+      "name": "Robert Neacșu",
+      "role": "membru",
+      "voice": "mihai_high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Ion Tănase",
+      "text": "Bună seara. Sunt Ion Tănase, președintele Clubului Sportiv Delta. Deschid adunarea generală din 25 ianuarie 2027, la sala de sport a clubului."
+    },
+    {
+      "speaker": "Carmen Voicu",
+      "text": "Carmen Voicu, secretar. Sunt prezenți patruzeci și doi de membri din șaizeci. Adunarea este statutară."
+    },
+    {
+      "speaker": "Ion Tănase",
+      "text": "Ordinea de zi: unu, cotizația pe anul 2027; doi, alegerea antrenorului echipei de juniori."
+    },
+    {
+      "speaker": "Robert Neacșu",
+      "text": "Robert Neacșu. Propun ca cotizația să crească de la o sută la o sută douăzeci de lei pe lună."
+    },
+    {
+      "speaker": "Ion Tănase",
+      "text": "Supun la vot creșterea cotizației la o sută douăzeci de lei."
+    },
+    {
+      "speaker": "Carmen Voicu",
+      "text": "Treizeci de voturi pentru, zece împotrivă, două abțineri. Propunerea a fost adoptată."
+    },
+    {
+      "speaker": "Ion Tănase",
+      "text": "Pentru antrenorul de juniori avem un singur candidat, domnul Paul Mitrea."
+    },
+    {
+      "speaker": "Robert Neacșu",
+      "text": "Îl cunosc pe Paul, a jucat la noi zece ani."
+    },
+    {
+      "speaker": "Ion Tănase",
+      "text": "Supun la vot numirea lui Paul Mitrea ca antrenor al echipei de juniori."
+    },
+    {
+      "speaker": "Carmen Voicu",
+      "text": "Patruzeci și unu de voturi pentru, o abținere. Paul Mitrea a fost numit."
+    },
+    {
+      "speaker": "Robert Neacșu",
+      "text": "Ar trebui să renovăm și vestiarele, dar nu e pe ordinea de zi."
+    },
+    {
+      "speaker": "Ion Tănase",
+      "text": "Corect, nu votăm azi despre vestiare. Declar adunarea închisă."
+    }
+  ],
+  "facts": {
+    "organization": "Clubul Sportiv Delta",
+    "date": "25 ianuarie 2027",
+    "place": "sala de sport a clubului",
+    "chair": "Ion Tănase",
+    "secretary": "Carmen Voicu",
+    "participants": [
+      "Ion Tănase",
+      "Carmen Voicu",
+      "Robert Neacșu"
+    ],
+    "agenda": [
+      "Cotizația pe anul 2027",
+      "Alegerea antrenorului echipei de juniori"
+    ],
+    "decisions": [
+      {
+        "decision": "Cotizația crește de la 100 la 120 de lei pe lună",
+        "vote": "30 pentru, 10 împotrivă, 2 abțineri"
+      },
+      {
+        "decision": "Paul Mitrea este numit antrenor al echipei de juniori",
+        "vote": "41 pentru, 1 abținere"
+      }
+    ],
+    "tasks": [],
+    "not_decided": [
+      "Renovarea vestiarelor (nu e pe ordinea de zi)"
+    ]
+  }
+}

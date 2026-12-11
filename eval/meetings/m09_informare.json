@@ -1,0 +1,68 @@
+{
+  "template": "minutes",
+  "title": "Ședință de informare, departamentul financiar",
+  "speakers": [
+    {
+      "name": "Cătălin Rădulescu",
+      "role": "director financiar",
+      "voice": "mihai"
+    },
+    {
+      "name": "Oana Badea",
+      "role": "analist",
+      "voice": "ioana"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Cătălin Rădulescu",
+      "text": "Bună ziua. Sunt Cătălin Rădulescu. Ședința de azi este doar de informare, nu luăm decizii."
+    },
+    {
+      "speaker": "Oana Badea",
+      "text": "Oana Badea. Vânzările din trimestrul trei au crescut cu opt la sută față de anul trecut."
+    },
+    {
+      "speaker": "Cătălin Rădulescu",
+      "text": "Și costurile?"
+    },
+    {
+      "speaker": "Oana Badea",
+      "text": "Costurile cu energia au crescut cu cincisprezece la sută, mai ales din cauza iernii."
+    },
+    {
+      "speaker": "Cătălin Rădulescu",
+      "text": "Concurența a redus prețurile, am văzut în presă."
+    },
+    {
+      "speaker": "Oana Badea",
+      "text": "Da, și unii clienți au întrebat dacă vom face și noi reduceri."
+    },
+    {
+      "speaker": "Cătălin Rădulescu",
+      "text": "Asta vom vedea mai încolo. Deocamdată doar ne informăm."
+    },
+    {
+      "speaker": "Oana Badea",
+      "text": "Raportul complet e deja pe serverul comun."
+    },
+    {
+      "speaker": "Cătălin Rădulescu",
+      "text": "Mulțumesc, Oana. Atât pentru azi."
+    }
+  ],
+  "facts": {
+    "date": null,
+    "participants": [
+      "Cătălin Rădulescu",
+      "Oana Badea"
+    ],
+    "decisions": [],
+    "tasks": [],
+    "not_decided": [
+      "Reduceri de preț pentru clienți (de văzut mai încolo)",
+      "Concurența a redus prețurile (doar informare)",
+      "Costurile cu energia au crescut (doar informare)"
+    ]
+  }
+}
