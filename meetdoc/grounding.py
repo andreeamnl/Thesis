@@ -130,7 +130,8 @@ def _llm_judge(model: str):
                   "Răspunde explicit=true doar dacă fragmentul o spune clar. Dacă elementul este "
                   "o deducție, o recomandare sau o informație transformată în altceva, "
                   "răspunde explicit=false. Scrie întâi un motiv scurt.")
-        resp = ollama.chat(model=model, messages=[
+        from .llm import chat
+        resp = chat(model=model, messages=[
             {"role": "system", "content": "Ești un verificator strict. Nu presupui nimic."},
             {"role": "user", "content": prompt}],
             format=schema, options={"temperature": 0, "num_ctx": 4096}, keep_alive="2m")

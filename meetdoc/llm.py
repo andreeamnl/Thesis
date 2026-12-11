@@ -38,6 +38,20 @@ RULES = """Reguli stricte:
 6. Nume, date, termene, locuri și cifre: doar dacă sunt rostite; altfel „nespecificat”."""
 
 
+def chat(**kw):
+    """ollama.chat with thinking turned off for models that think by default (Qwen 3).
+
+    Structured output plus a long hidden reasoning trace is slow on 8 GB and adds nothing
+    to field extraction. Models without a thinking mode reject the flag, so retry without it.
+    """
+    try:
+        return ollama.chat(think=False, **kw)
+    except ollama.ResponseError as e:
+        if "think" not in str(e).lower():
+            raise
+        return ollama.chat(**kw)
+
+
 def fill_template(tpl, transcript: str, model=DEFAULT_MODEL, num_ctx=8192):
     schema = json_schema(tpl)
     fields_help = "\n".join(
@@ -46,7 +60,7 @@ def fill_template(tpl, transcript: str, model=DEFAULT_MODEL, num_ctx=8192):
     user = (f"Completează documentul „{tpl['title']}” pe baza transcrierii de mai jos.\n"
             f"Câmpuri:\n{fields_help}\n\n{RULES}\n\nRăspunde doar cu JSON.\n\n"
             f"TRANSCRIERE:\n{transcript}")
-    resp = ollama.chat(
+    resp = chat(
         model=model,
         messages=[{"role": "system", "content": tpl["instructions"].strip() + "\n\n" + RULES},
                   {"role": "user", "content": user}],
