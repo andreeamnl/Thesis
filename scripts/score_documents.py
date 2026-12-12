@@ -135,7 +135,8 @@ def score_meeting(meeting: dict, doc: dict) -> dict:
     res["participants"] = score_items([{"_text": n} for n in names],
                                       [{"name": p} for p in f.get("participants", [])], [],
                                       lambda g: g["name"], [])
-    res["fields"] = {k: same_value(doc.get(k), v) for k, v in exact.items()}
+    res["fields"] = {k: same_value(doc.get(k), v) for k, v in exact.items()
+                     if k not in f.get("skip_fields", [])}
     return res
 
 

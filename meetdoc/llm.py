@@ -52,12 +52,15 @@ def chat(**kw):
         return ollama.chat(**kw)
 
 
-def fill_template(tpl, transcript: str, model=DEFAULT_MODEL, num_ctx=8192):
+def fill_template(tpl, transcript: str, model=DEFAULT_MODEL, num_ctx=8192, part=None, keep_alive=0):
+    """One LLM pass over the transcript. `part` = (i, n) when this is one chunk of a long meeting."""
     schema = json_schema(tpl)
     fields_help = "\n".join(
         f"- {f['key']}: {f['label']}" + (f" ({f['hint']})" if f.get("hint") else "")
         for f in tpl["fields"])
-    user = (f"Completează documentul „{tpl['title']}” pe baza transcrierii de mai jos.\n"
+    where = (f"Transcrierea de mai jos este partea {part[0]} din {part[1]} a ședinței. "
+             "Completează doar ce apare în această parte.\n" if part else "")
+    user = (f"Completează documentul „{tpl['title']}” pe baza transcrierii de mai jos.\n{where}"
             f"Câmpuri:\n{fields_help}\n\n{RULES}\n\nRăspunde doar cu JSON.\n\n"
             f"TRANSCRIERE:\n{transcript}")
     resp = chat(
@@ -66,6 +69,88 @@ def fill_template(tpl, transcript: str, model=DEFAULT_MODEL, num_ctx=8192):
                   {"role": "user", "content": user}],
         format=schema,
         options={"temperature": 0, "num_ctx": num_ctx},
-        keep_alive=0,  # unload right after, frees RAM
+        keep_alive=keep_alive,  # 0 = unload right after, frees RAM
     )
     return json.loads(resp.message.content)
+
+
+def split_transcript(transcript: str, chunk_words: int) -> list[str]:
+    """Cut on line (speaker turn) boundaries into parts of about `chunk_words` words."""
+    parts, cur, n = [], [], 0
+    for line in transcript.splitlines():
+        w = len(line.split())
+        if cur and n + w > chunk_words:
+            parts.append("\n".join(cur))
+            cur, n = [], 0
+        cur.append(line)
+        n += w
+    if cur:
+        parts.append("\n".join(cur))
+    return parts
+
+
+def _key(field, item):
+    from .grounding import norm_words
+    if isinstance(item, str):
+        text = item
+    elif field["type"] == "list":
+        text = item.get("text", "")
+    else:
+        text = item.get(next(iter(field["columns"])), "")
+    return {w[:5] for w in norm_words(text) if len(w) > 2}
+
+
+def _same(a: set, b: set) -> bool:
+    return bool(a and b) and len(a & b) / min(len(a), len(b)) >= 0.7
+
+
+def merge_parts(tpl, parts: list[dict], model=DEFAULT_MODEL, num_ctx=8192) -> dict:
+    """Merge the documents filled from each chunk: lists are joined without near-duplicates,
+    the first real value wins for short fields, and long text fields (summary) are condensed
+    by one more LLM call over the partial texts."""
+    out = {}
+    missing = lambda v: not isinstance(v, str) or not v.strip() or v.strip().lower() == "nespecificat"
+    for f in tpl["fields"]:
+        vals = [p.get(f["key"]) for p in parts]
+        if f["type"] == "text":
+            real = [v for v in vals if not missing(v)]
+            if not real:
+                out[f["key"]] = "nespecificat"
+            elif len(real) == 1 or f.get("literal") or max(len(v.split()) for v in real) < 15:
+                out[f["key"]] = real[0]  # short field (title, date, place): first real value
+            else:
+                out[f["key"]] = condense(f, real, model, num_ctx)
+            continue
+        merged, keys = [], []
+        for v in vals:
+            for item in v or []:
+                k = _key(f, item)
+                if any(_same(k, other) for other in keys):
+                    continue
+                keys.append(k)
+                merged.append(item)
+        out[f["key"]] = merged
+    return out
+
+
+def condense(field, texts, model, num_ctx):
+    prompt = (f"Mai jos sunt rezumatele părților unei ședințe, în ordine. Scrie câmpul „{field['label']}”"
+              + (f" ({field['hint']})" if field.get("hint") else "")
+              + " pentru întreaga ședință, în română, folosind DOAR informațiile de mai jos.\n\n"
+              + "\n".join(f"Partea {i + 1}: {t}" for i, t in enumerate(texts)))
+    resp = chat(model=model, messages=[{"role": "user", "content": prompt}],
+                format={"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]},
+                options={"temperature": 0, "num_ctx": num_ctx}, keep_alive=0)
+    return json.loads(resp.message.content)["text"]
+
+
+def fill_template_chunked(tpl, transcript, model=DEFAULT_MODEL, num_ctx=8192, chunk_words=2500):
+    """Map-reduce for long meetings: fill the template per chunk, then merge."""
+    chunks = split_transcript(transcript, chunk_words)
+    if len(chunks) == 1:
+        return fill_template(tpl, transcript, model, num_ctx)
+    parts = []
+    for i, c in enumerate(chunks, 1):
+        print(f"  part {i}/{len(chunks)}", flush=True)
+        parts.append(fill_template(tpl, c, model, num_ctx, part=(i, len(chunks)), keep_alive="2m"))
+    return merge_parts(tpl, parts, model, num_ctx)

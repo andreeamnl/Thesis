@@ -71,8 +71,14 @@ def run(args):
 
     print(f"[3/4] Filling '{tpl['name']}' with {args.llm}")
     stem = f"{tpl['name']}.{args.llm.replace(':', '_')}"
+    long = args.chunk_words and len(text.split()) > args.chunk_words
+    if long:
+        stem += f".chunk{args.chunk_words}"
+        print(f"  long transcript ({len(text.split())} words): filling in parts of ~{args.chunk_words} words")
     raw = _cached(work / f"{stem}.raw.json", args.force,
-                  lambda: llm.fill_template(tpl, text, model=args.llm, num_ctx=args.ctx))
+                  lambda: llm.fill_template_chunked(tpl, text, model=args.llm, num_ctx=args.ctx,
+                                                    chunk_words=args.chunk_words) if long
+                  else llm.fill_template(tpl, text, model=args.llm, num_ctx=args.ctx))
 
     print("  checking every item against the transcript")
     from .grounding import ground, summary
@@ -109,6 +115,8 @@ def main():
     p.add_argument("--prompt", help="extra Whisper prompt: domain terms and names (added to the default diacritics prompt)")
     p.add_argument("--llm", default=llm.DEFAULT_MODEL, help="Ollama model name")
     p.add_argument("--ctx", type=int, default=8192, help="LLM context window (tokens)")
+    p.add_argument("--chunk-words", type=int, default=2500,
+                   help="fill long transcripts in parts of this many words, then merge (0 = one pass)")
     p.add_argument("--speakers", type=int, help="number of speakers, if known")
     p.add_argument("--device", default="cpu", help="diarization device: cpu or mps")
     p.add_argument("--no-diarize", action="store_true")
