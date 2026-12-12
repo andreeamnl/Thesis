@@ -58,11 +58,12 @@ def main():
 
     pct = lambda a, b: f"{100 * a / b:.0f}%" if b else "–"
     md = ["# Three small LLMs on 16 scripted Romanian meetings", "",
-          "After the grounding check; same transcripts and speaker labels for all models; Ollama, 4-bit,",
+          "After the grounding check, with Gemma 3 as the second-pass checker for every model",
+          "(scripts/reground.py); same transcripts and speaker labels for all models; Ollama, 4-bit,",
           "MacBook Air M1 8 GB. Recall = share of the true items found; invented = items matching no true fact.", "",
           "| Model | Tasks found | Decisions found | Invented tasks + decisions | Traps taken | Owner/deadline/vote right "
-          "| Participants named | Date, place, chair... | Fill time per meeting | Check time per meeting |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "| Participants named | Date, place, chair... | Fill time per meeting |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for model, n, t, f, fill, check in rows:
         inv = t["tasks"]["invented"] + t["decisions"]["invented"]
         traps = t["tasks"]["traps"] + t["decisions"]["traps"]
@@ -70,7 +71,7 @@ def main():
         avg = lambda xs: f"{sum(xs) / len(xs):.0f} s" if xs else "–"
         md.append(f"| {model} | {pct(t['tasks']['found'], t['tasks']['gold'])} | "
                   f"{pct(t['decisions']['found'], t['decisions']['gold'])} | {inv} | {traps} | {pct(*attr)} | "
-                  f"{pct(t['participants']['found'], t['participants']['gold'])} | {pct(*f)} | {avg(fill)} | {avg(check)} |")
+                  f"{pct(t['participants']['found'], t['participants']['gold'])} | {pct(*f)} | {avg(fill)} |")
     md += ["", f"Totals: {rows[0][2]['tasks']['gold']} tasks, {rows[0][2]['decisions']['gold']} decisions, "
            f"{rows[0][2]['participants']['gold']} participants in {rows[0][1]} meetings."]
     out = Path("results/llm_comparison.md")

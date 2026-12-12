@@ -10,7 +10,7 @@ Raw = straight from the LLM; grounded = after the transcript check (meetdoc/grou
 | raw | agenda | 91% (10/11) | 5 | 0 | 1 | – |
 | raw | exact fields (date, place, chair...) | 100% (40/40) | | | | |
 | grounded | tasks | 0% (0/23) | 0 | 0 | 0 | – |
-| grounded | decisions | 0% (0/23) | 0 | 0 | 0 | – |
+| grounded | decisions | 35% (8/23) | 2 | 2 | 0 | 75% (6/8) |
 | grounded | participants | 64% (32/50) | 0 | 0 | 0 | – |
 | grounded | agenda | 91% (10/11) | 3 | 0 | 1 | – |
 | grounded | exact fields (date, place, chair...) | 95% (38/40) | | | | |

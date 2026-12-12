@@ -77,7 +77,7 @@ def run(args):
     print("  checking every item against the transcript")
     from .grounding import ground, summary
     t = time.time()
-    data, report = ground(tpl, raw, text, llm_model=None if args.no_verify else args.llm)
+    data, report = ground(tpl, raw, text, llm_model=None if args.no_verify else (args.verify_llm or args.llm))
     (work / f"{stem}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     (work / f"{stem}.grounding.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),
                                                  encoding="utf-8")
@@ -112,6 +112,7 @@ def main():
     p.add_argument("--speakers", type=int, help="number of speakers, if known")
     p.add_argument("--device", default="cpu", help="diarization device: cpu or mps")
     p.add_argument("--no-diarize", action="store_true")
+    p.add_argument("--verify-llm", help="model for the second-pass check (default: same as --llm)")
     p.add_argument("--no-verify", action="store_true",
                    help="skip the second LLM pass that checks tasks/decisions (quote check still runs)")
     p.add_argument("--no-transcript", action="store_true", help="don't append transcript to DOCX")
