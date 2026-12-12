@@ -14,13 +14,3 @@ Raw = straight from the LLM; grounded = after the transcript check (meetdoc/grou
 | grounded | participants | 66% (33/50) | 6 | 0 | 0 | – |
 | grounded | agenda | 45% (5/11) | 1 | 0 | 1 | – |
 | grounded | exact fields (date, place, chair...) | 100% (40/40) | | | | |
-
-ASR on these meetings (Whisper turbo + diacritics prompt): 2.5% to 19.8% WER per meeting; the
-highest ones are the Piper and MMS voices mispronouncing names.
-
-Notes from the per-item logs (runs/doc_scores/):
-- The main weakness is missed decisions: in 9 of 16 meetings the decision list was empty.
-  Clearer decision rules did not help overall (results/prompt_ablation_gemma3.md).
-- Invented items are few. The transcript check removed 1 of 3 trap decisions here and
-  1 invented agenda item; it also dropped 1 real decision, 1 task and 1 participant.
-- "Invented participants" are mostly counts ("30 de membri") or ASR-garbled names.
