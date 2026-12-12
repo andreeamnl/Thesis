@@ -134,7 +134,7 @@ def _llm_judge(model: str):
         resp = chat(model=model, messages=[
             {"role": "system", "content": "Ești un verificator strict. Nu presupui nimic."},
             {"role": "user", "content": prompt}],
-            format=schema, options={"temperature": 0, "num_ctx": 4096}, keep_alive="2m")
+            format=schema, options={"temperature": 0, "num_ctx": 4096, "num_predict": 400}, keep_alive="2m")
         out = json.loads(resp.message.content)
         return bool(out.get("explicit")), out.get("motiv", "")
 

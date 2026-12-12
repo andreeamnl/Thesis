@@ -1,5 +1,6 @@
 """Fill a template from the transcript with a small local LLM served by Ollama."""
 import json
+import re
 
 import ollama
 
@@ -68,10 +69,33 @@ def fill_template(tpl, transcript: str, model=DEFAULT_MODEL, num_ctx=8192, part=
         messages=[{"role": "system", "content": tpl["instructions"].strip() + "\n\n" + RULES},
                   {"role": "user", "content": user}],
         format=schema,
-        options={"temperature": 0, "num_ctx": num_ctx},
+        # Cap the output: with a JSON schema, small models sometimes fall into endless
+        # whitespace or repeated items and would otherwise generate until the context is full.
+        options={"temperature": 0, "num_ctx": num_ctx, "num_predict": MAX_OUTPUT_TOKENS},
         keep_alive=keep_alive,  # 0 = unload right after, frees RAM
     )
-    return json.loads(resp.message.content)
+    return parse_json(resp.message.content, tpl)
+
+
+MAX_OUTPUT_TOKENS = 3000
+
+
+def parse_json(text: str, tpl) -> dict:
+    """Parse the model's JSON; if it was cut off, keep what parsed and leave the rest empty."""
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        print("  warning: LLM output was cut off or invalid JSON; keeping the fields that parsed")
+        out = {}
+        for f in tpl["fields"]:
+            m = re.search(r'"%s"\s*:\s*' % re.escape(f["key"]), text)
+            if not m:
+                continue
+            try:
+                out[f["key"]], _ = json.JSONDecoder().raw_decode(text[m.end():])
+            except json.JSONDecodeError:
+                pass
+        return out
 
 
 def split_transcript(transcript: str, chunk_words: int) -> list[str]:
@@ -140,7 +164,7 @@ def condense(field, texts, model, num_ctx):
               + "\n".join(f"Partea {i + 1}: {t}" for i, t in enumerate(texts)))
     resp = chat(model=model, messages=[{"role": "user", "content": prompt}],
                 format={"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]},
-                options={"temperature": 0, "num_ctx": num_ctx}, keep_alive=0)
+                options={"temperature": 0, "num_ctx": num_ctx, "num_predict": 800}, keep_alive=0)
     return json.loads(resp.message.content)["text"]
 
 
