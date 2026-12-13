@@ -33,6 +33,10 @@ SETUPS = {
     "turbo":           (MLX + "whisper-large-v3-turbo", "ro", None),
     "turbo-auto":      (MLX + "whisper-large-v3-turbo", None, None),
     "turbo-prompt":    (MLX + "whisper-large-v3-turbo", "ro", DIACRITICS_PROMPT),
+    # Tudor Bumbu's group (Guguță project): turbo fine-tuned on 70 h of Moldovan lessons,
+    # converted to MLX with scripts/mlx_whisper_convert.py
+    "ft-moldovan":     ("models/whisper-turbo-moldovan-mlx", "ro", None),
+    "ft-moldovan-prompt": ("models/whisper-turbo-moldovan-mlx", "ro", DIACRITICS_PROMPT),
 }
 
 
@@ -46,6 +50,49 @@ def load_clips(root: Path, split: str, limit: int | None):
         seen.add(r[1])
         clips.append({"file": r[1], "path": f, "ref": r[2], "gender": r[6]})
     return clips[:limit] if limit else clips
+
+
+def load_parquet_clips(folder: Path, limit: int | None, seed: int = 0):
+    """Clips from Hugging Face parquet shards (audio bytes + text), e.g. the Moldovan corpus v2.
+    A fixed random sample when `limit` is set, so every setup sees the same clips."""
+    import random
+
+    import pyarrow.parquet as pq
+    rows = []
+    for shard in sorted(folder.glob("*.parquet")):
+        t = pq.read_table(shard, columns=["audio_filename", "text", "duration"])
+        rows += [{"file": f"{shard.stem}/{r['audio_filename']}", "ref": r["text"], "shard": shard,
+                  "duration": r["duration"]} for r in t.to_pylist()]
+    if limit:
+        rows = random.Random(seed).sample(rows, min(limit, len(rows)))
+    return rows
+
+
+def read_clip(c) -> "np.ndarray":
+    if "path" in c:
+        audio, sr = sf.read(c["path"], dtype="float32")
+        assert sr == 16000, c["path"]
+        return audio
+    import io
+
+    import pyarrow.parquet as pq
+    from meetdoc.audio import SR
+    if c["shard"] not in read_clip.cache:
+        t = pq.read_table(c["shard"], columns=["audio_filename", "audio"]).to_pylist()
+        read_clip.cache = {c["shard"]: {r["audio_filename"]: r["audio"]["bytes"] for r in t}}
+    data, sr = sf.read(io.BytesIO(read_clip.cache[c["shard"]][c["file"].split("/", 1)[1]]),
+                       dtype="float32", always_2d=True)
+    data = data.mean(axis=1)
+    if sr != SR:
+        from math import gcd
+
+        from scipy.signal import resample_poly
+        g = gcd(sr, SR)
+        data = resample_poly(data, SR // g, sr // g).astype("float32")
+    return data
+
+
+read_clip.cache = {}
 
 
 def run_setup(name, clips, out_dir: Path):
@@ -70,8 +117,8 @@ def run_setup(name, clips, out_dir: Path):
     mx.reset_peak_memory()
     with cache.open("a", encoding="utf-8") as fh:
         for i, c in enumerate(todo, 1):
-            audio, sr = sf.read(c["path"], dtype="float32")
-            assert sr == 16000, c["path"]
+            audio = read_clip(c)
+            sr = 16000
             t = time.time()
             out = mlx_whisper.transcribe(audio, path_or_hf_repo=model, language=language,
                                          initial_prompt=prompt, condition_on_previous_text=False,
@@ -124,7 +171,9 @@ def write_results(results, out: Path, keep_old=True):
             "WER no diacritics %", "RTF", "Peak MLX GB", "Detected ro %"]
     keys = ["setup", "model", "language", "prompt", "clips", "wer", "cer", "wer_nodiac",
             "rtf", "peak_gb", "lang_ro"]
-    md = ["# Whisper on FLEURS Romanian (test split)", "",
+    title = ("Whisper on the Moldovan dialectal speech corpus v2 (random sample, speakers unseen by the fine-tuned model)"
+             if "moldovan" in out.name else "Whisper on FLEURS Romanian (test split)")
+    md = [f"# {title}", "",
           "MacBook Air M1, 8 GB, mlx-whisper, one clip at a time. RTF = processing time / audio time.", "",
           "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     md += ["| " + " | ".join(str(r[k]) for k in keys) + " |" for r in rows]
@@ -136,17 +185,25 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fleurs", default="data/fleurs_ro")
     ap.add_argument("--split", default="test")
+    ap.add_argument("--parquet", help="folder of HF parquet shards instead of FLEURS (e.g. data/moldovan_v2)")
     ap.add_argument("--setups", default=",".join(SETUPS), help=f"comma list of {list(SETUPS)}")
     ap.add_argument("--limit", type=int, help="only the first N clips (trial runs)")
     ap.add_argument("--out", default="results/asr_fleurs_test")
     a = ap.parse_args()
 
-    clips = load_clips(Path(a.fleurs), a.split, a.limit)
-    print(f"{len(clips)} clips, {sum(sf.info(c['path']).duration for c in clips) / 60:.0f} min")
-    tag = f"{a.split}" + (f"_first{a.limit}" if a.limit else "")
+    if a.parquet:
+        clips = load_parquet_clips(Path(a.parquet), a.limit)
+        print(f"{len(clips)} clips, {sum(c['duration'] for c in clips) / 60:.0f} min")
+        tag = Path(a.parquet).name + (f"_sample{a.limit}" if a.limit else "")
+        a.out = a.out.replace("asr_fleurs_test", f"asr_{Path(a.parquet).name}")
+        clips.sort(key=lambda c: str(c["shard"]))  # read each shard once
+    else:
+        clips = load_clips(Path(a.fleurs), a.split, a.limit)
+        print(f"{len(clips)} clips, {sum(sf.info(c['path']).duration for c in clips) / 60:.0f} min")
+        tag = f"{a.split}" + (f"_first{a.limit}" if a.limit else "")
     work = Path("runs/asr_exp") / tag
     work.mkdir(parents=True, exist_ok=True)
-    out = Path(a.out if not a.limit else f"{a.out}_first{a.limit}")
+    out = Path(a.out if not a.limit else f"{a.out}_{'sample' if a.parquet else 'first'}{a.limit}")
     results = []
     for name in a.setups.split(","):
         results.append(run_setup(name, clips, work))

@@ -115,7 +115,7 @@ def main():
     p.add_argument("--prompt", help="extra Whisper prompt: domain terms and names (added to the default diacritics prompt)")
     p.add_argument("--llm", default=llm.DEFAULT_MODEL, help="Ollama model name")
     p.add_argument("--ctx", type=int, default=8192, help="LLM context window (tokens)")
-    p.add_argument("--chunk-words", type=int, default=2500,
+    p.add_argument("--chunk-words", type=int, default=600,
                    help="fill long transcripts in parts of this many words, then merge (0 = one pass)")
     p.add_argument("--speakers", type=int, help="number of speakers, if known")
     p.add_argument("--device", default="cpu", help="diarization device: cpu or mps")

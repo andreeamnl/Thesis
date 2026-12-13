@@ -4,6 +4,7 @@ Modes:
   onepass-8k   the whole transcript with an 8k context (Ollama silently drops what doesn't fit)
   onepass-fit  the whole transcript with a context big enough for it (up to 32k tokens)
   chunked      parts of ~2500 words with an 8k context, then merged
+  chunked600   the same with parts of ~600 words (any chunkedN works)
 
 For each run: facts found / invented (after the grounding check, Gemma 3 as checker),
 fill time and peak Ollama memory. Results: results/long_meetings.md (+ .json).
@@ -65,8 +66,9 @@ def run(name, mode, model, out_dir):
     words = len(text.split())
     t = time.time()
     with PeakMemory() as mem:
-        if mode == "chunked":
-            raw = llm.fill_template_chunked(tpl, text, model, num_ctx=8192, chunk_words=2500)
+        if mode.startswith("chunked"):
+            size = int(mode.removeprefix("chunked") or 2500)  # "chunked" = 2500 words, "chunked600" = 600
+            raw = llm.fill_template_chunked(tpl, text, model, num_ctx=8192, chunk_words=size)
         else:
             ctx = 8192 if mode == "onepass-8k" else min(32768, int(words * TOK_PER_WORD / 1024 + 3) * 1024)
             raw = llm.fill_template(tpl, text, model, num_ctx=ctx)

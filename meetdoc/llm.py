@@ -171,7 +171,7 @@ def condense(field, texts, model, num_ctx):
         return " ".join(texts)  # condensing failed: keep the parts' own summaries
 
 
-def fill_template_chunked(tpl, transcript, model=DEFAULT_MODEL, num_ctx=8192, chunk_words=2500):
+def fill_template_chunked(tpl, transcript, model=DEFAULT_MODEL, num_ctx=8192, chunk_words=600):
     """Map-reduce for long meetings: fill the template per chunk, then merge."""
     chunks = split_transcript(transcript, chunk_words)
     if len(chunks) == 1:
