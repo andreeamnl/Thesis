@@ -160,7 +160,9 @@ def write_results(results, out: Path, keep_old=True):
     merged = {}
     if keep_old and csv_path.exists():
         merged = {r["setup"]: r for r in csv.DictReader(open(csv_path, encoding="utf-8"))}
-    merged.update({r["setup"]: r for r in results})
+    for r in results:  # a rerun from cache has no peak memory: keep the measured one
+        old = merged.get(r["setup"], {})
+        merged[r["setup"]] = {**r, **{k: v for k, v in old.items() if r.get(k) in ("", None)}}
     rows = [merged[k] for k in SETUPS if k in merged]
     cols = list(rows[0])
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
