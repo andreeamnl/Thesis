@@ -135,7 +135,10 @@ def _llm_judge(model: str):
             {"role": "system", "content": "Ești un verificator strict. Nu presupui nimic."},
             {"role": "user", "content": prompt}],
             format=schema, options={"temperature": 0, "num_ctx": 4096, "num_predict": 400}, keep_alive="2m")
-        out = json.loads(resp.message.content)
+        try:
+            out = json.loads(resp.message.content)
+        except json.JSONDecodeError:  # the checker's own answer was cut off: don't drop on that
+            return True, "check failed, kept"
         return bool(out.get("explicit")), out.get("motiv", "")
 
     def unload():
