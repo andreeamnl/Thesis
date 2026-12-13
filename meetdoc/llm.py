@@ -165,7 +165,10 @@ def condense(field, texts, model, num_ctx):
     resp = chat(model=model, messages=[{"role": "user", "content": prompt}],
                 format={"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]},
                 options={"temperature": 0, "num_ctx": num_ctx, "num_predict": 800}, keep_alive=0)
-    return json.loads(resp.message.content)["text"]
+    try:
+        return json.loads(resp.message.content)["text"]
+    except (json.JSONDecodeError, KeyError):
+        return " ".join(texts)  # condensing failed: keep the parts' own summaries
 
 
 def fill_template_chunked(tpl, transcript, model=DEFAULT_MODEL, num_ctx=8192, chunk_words=2500):
