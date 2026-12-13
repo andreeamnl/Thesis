@@ -276,6 +276,11 @@ def main():
     ap.add_argument("--llm", default=SETTINGS["llm"])
     a = ap.parse_args()
     SETTINGS["llm"] = a.llm
+    import socket
+    with socket.socket() as sock:
+        if sock.connect_ex(("127.0.0.1", a.port)) == 0:
+            raise SystemExit(f"Port {a.port} is already in use: meetdoc-web may already be running "
+                             f"(open http://127.0.0.1:{a.port}), or start it with --port {a.port + 1}.")
     HOME.mkdir(parents=True, exist_ok=True)
     # Meetings left half-done by a previous run go back in the queue.
     for p in sorted(HOME.glob("*/meta.json")):
