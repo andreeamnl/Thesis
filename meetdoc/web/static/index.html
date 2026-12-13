@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesul-verbal Local</title>
+<style>
+/* Offline: system fonts only, no external requests. Colours follow the mockup. */
+:root {
+  --bg: #eef1ef; --panel: #ffffff; --panel2: #f7f9f8; --ink: #1b2320; --muted: #5f6b66; --line: #dce2de;
+  --accent: #1f6b57; --accent-ink: #ffffff; --accent-soft: #e2efe9;
+  --rec: #c4352b; --warn: #9a5b00; --warn-soft: #fbf0dc; --ok: #2d7a3e;
+  --stage: #161c1a; --stage2: #222a27; --stage-ink: #eef3f0; --stage-muted: #9fb0a8;
+  --s1: #4f8fcf; --s2: #c0628f; --s3: #b89a2e; --s4: #5aa36a; --s5: #8a6fd1; --s6: #d0783a;
+  --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --doc: "Iowan Old Style", "Palatino", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111614; --panel: #1a201e; --panel2: #151a18; --ink: #e5ebe8; --muted: #98a59f; --line: #2b3431;
+  --accent: #5fbf9f; --accent-ink: #0f1513; --accent-soft: #1f342d; --rec: #ef6a5e;
+  --warn: #f0b860; --warn-soft: #3a2e1a; --ok: #7dcf8e; --stage: #0b0f0e; --stage2: #19201d; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; }
+[hidden] { display: none !important; }
+
+.app { display: grid; grid-template-rows: 48px minmax(0, 1fr); height: 100%; }
+.top { display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.top .name { font-family: var(--doc); font-weight: 600; font-size: 16px; }
+.top .sp { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.body { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 0; }
+
+.list { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.list header { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 10px; }
+.list header h2 { font-size: 18px; }
+.items { overflow: auto; flex: 1; padding-bottom: 12px; }
+.item { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 14px; border: 0; background: transparent; width: 100%; text-align: left; border-left: 3px solid transparent; }
+.item:hover { background: var(--panel2); }
+.item.on { background: var(--accent-soft); border-left-color: var(--accent); }
+.item .ic { width: 36px; height: 36px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--muted); font-family: var(--mono); }
+.item b { display: block; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.item small { color: var(--muted); font-size: 12px; }
+.item .tag { font-size: 11px; color: var(--muted); }
+.item .tag.run { color: var(--accent); font-weight: 600; }
+.item .tag.err { color: var(--rec); font-weight: 600; }
+.empty { color: var(--muted); padding: 14px; }
+
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.rec { background: var(--rec); color: #fff; border-color: var(--rec); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.small { padding: 2px 8px; font-size: 12px; }
+
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.mhead { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 20px 0; display: grid; gap: 8px; }
+.mrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mrow h1 { font-size: 18px; font-weight: 600; border-radius: 4px; padding: 0 4px; margin-left: -4px; }
+.mrow h1:hover { background: var(--panel2); }
+.mrow .meta { color: var(--muted); font-size: 12px; }
+.mrow .acts { margin-left: auto; display: flex; gap: 8px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; }
+.tabs a { padding: 8px 12px 9px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 500; }
+.tabs a.on { color: var(--ink); border-bottom-color: var(--accent); }
+.pane { flex: 1; min-height: 0; overflow: auto; }
+
+/* New meeting */
+.newwrap { padding: 24px; display: grid; gap: 16px; max-width: 900px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; align-content: start; }
+.card h2 { font-size: 16px; }
+.card p { margin: 0; color: var(--muted); }
+.stagecard { background: var(--stage); color: var(--stage-ink); border-color: var(--stage); justify-items: center; text-align: center; }
+.stagecard p { color: var(--stage-muted); }
+.bigrec { width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--rec); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 8px rgb(255 255 255 / .06); }
+.bigrec svg { width: 28px; height: 28px; }
+.timer { font-family: var(--mono); font-size: 22px; font-variant-numeric: tabular-nums; }
+.meter { width: 100%; height: 8px; background: var(--stage2); border-radius: 4px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .08s; }
+.drop { border: 2px dashed var(--line); border-radius: var(--r); padding: 22px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.form { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+.form label { font-weight: 500; }
+.form input, .form select { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 6px 10px; min-width: 0; }
+.form small { grid-column: 2; color: var(--muted); margin-top: -6px; }
+.privacy { color: var(--muted); font-size: 12px; }
+.privacy b { color: var(--ok); }
+
+/* Progress */
+.center { min-height: 100%; display: grid; place-items: center; padding: 24px; background: var(--stage); color: var(--stage-ink); }
+.startcard { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 460px; width: 100%; }
+.startcard p { margin: 0; color: var(--stage-muted); }
+.proc { display: grid; gap: 10px; width: 100%; }
+.prow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; }
+.prow .c { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--stage-muted); }
+.prow.done .c { background: var(--accent); border-color: var(--accent); }
+.prow.run .c { border-color: var(--accent); border-top-color: transparent; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .prow.run .c { animation: none; } }
+.errbox { background: var(--stage2); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 12px; text-align: left; white-space: pre-wrap; color: var(--stage-muted); }
+
+/* Transcript + document */
+.wrapdoc { padding: 20px; display: grid; gap: 16px; max-width: 1000px; }
+.spks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spks .hint { color: var(--muted); font-size: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 11px; color: #fff; flex: none; }
+.chip .avatar { width: 22px; height: 22px; font-size: 10px; }
+.chip input { border: 0; background: transparent; width: 150px; padding: 2px 6px; border-radius: 999px; }
+.chip input:hover, .chip input:focus { background: var(--panel2); }
+.tr { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; display: grid; }
+.tl { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 8px; border-radius: 6px; }
+.tl:hover { background: var(--panel2); }
+.tl.hl { background: var(--accent-soft); }
+.tl .h { font-size: 12px; } .tl .h b { font-weight: 600; } .tl .h time { font-family: var(--mono); color: var(--muted); margin-left: 6px; }
+.tl p { margin: 1px 0 0; }
+.page { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); font-family: var(--doc); font-size: 15px; line-height: 1.6; padding: 32px 36px; display: grid; gap: 12px; }
+.page h2 { font-size: 22px; text-align: center; font-weight: 600; }
+.page .sub { text-align: center; color: var(--muted); font-family: var(--ui); font-size: 12px; margin-top: -6px; }
+.page h3 { font-family: var(--ui); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 6px; }
+.page [contenteditable] { border-radius: 4px; padding: 1px 3px; margin: -1px -3px; min-width: 2ch; display: inline-block; }
+.page [contenteditable]:hover { background: var(--panel2); }
+.page ol { margin: 0; padding-left: 22px; }
+.page li { margin: 2px 0; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px; margin: 0; }
+.kv dt { font-weight: 600; } .kv dd { margin: 0; }
+.tblw { overflow-x: auto; }
+.page table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.page th, .page td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.page td [contenteditable] { display: block; }
+.page th { font-family: var(--ui); font-size: 12px; background: var(--panel2); }
+.na { background: var(--warn-soft); color: var(--warn); font-family: var(--ui); font-size: 13px; }
+.src { font-family: var(--mono); font-size: 11px; color: var(--accent); text-decoration: none; margin-left: 4px; white-space: nowrap; }
+.del { border: 0; background: transparent; color: var(--muted); font-size: 14px; padding: 0 4px; opacity: 0; }
+li:hover .del, tr:hover .del { opacity: 1; }
+.del:focus-visible { opacity: 1; }
+.add { font-family: var(--ui); justify-self: start; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; font-family: var(--ui); font-size: 13px; }
+.sign div { border-top: 1px solid var(--ink); padding-top: 6px; }
+.note { background: var(--warn-soft); color: var(--warn); border-radius: var(--r); padding: 10px 12px; font-size: 13px; font-family: var(--ui); }
+.saved { color: var(--muted); font-size: 12px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); font-size: 13px; z-index: 20; max-width: calc(100% - 32px); }
+
+@media (max-width: 860px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .list { display: none; }
+  .body.showlist .list { display: flex; }
+  .body.showlist .main { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .mhead, .wrapdoc, .newwrap { padding-left: 16px; padding-right: 16px; }
+  .page { padding: 20px 16px; }
+  .back { display: inline-flex !important; }
+}
+.back { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <span class="name">Procesul-verbal Local</span>
+    <span class="sp"></span>
+    <span class="pill" title="Serverul ascultă doar pe 127.0.0.1; modelele rulează pe acest calculator."><span class="dot"></span>Local · fără internet</span>
+  </div>
+  <div class="body showlist" id="body">
+    <aside class="list">
+      <header><h2>Ședințe</h2><button class="btn primary" type="button" id="newbtn">+ Nouă</button></header>
+      <div class="items" id="items"></div>
+    </aside>
+    <section class="main" id="main"></section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<template id="tpl-new">
+  <div class="mhead"><div class="mrow"><button class="btn small back" type="button" data-back>← Ședințe</button><h1>Ședință nouă</h1></div><nav class="tabs"></nav></div>
+  <div class="pane"><div class="newwrap">
+    <div class="form">
+      <label for="f-title">Titlu</label><input id="f-title" placeholder="de ex. Consiliul facultății">
+      <label for="f-tpl">Document</label><select id="f-tpl"></select>
+      <label for="f-spk">Participanți</label><input id="f-spk" type="number" min="0" max="20" placeholder="dacă știi câți vorbesc">
+      <small>Ajută la separarea vorbitorilor. Lasă gol dacă nu știi.</small>
+      <label for="f-prompt">Termeni</label><input id="f-prompt" placeholder="nume, instituții, termeni de specialitate">
+    </div>
+    <div class="cards">
+      <div class="card stagecard">
+        <h2>Înregistrează acum</h2>
+        <button class="bigrec" type="button" id="recbtn" aria-label="Începe înregistrarea"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg></button>
+        <span class="timer" id="rectime">00:00</span>
+        <div class="meter"><i id="recmeter"></i></div>
+        <p id="rechint">Folosește microfonul acestui calculator.</p>
+      </div>
+      <div class="card">
+        <h2>Încarcă o înregistrare</h2>
+        <label class="drop" id="drop"><input type="file" id="file" accept="audio/*,video/mp4,.m4a,.wav,.mp3,.flac,.ogg,.webm" hidden>
+          Trage fișierul aici sau <u>alege-l</u><br><small>WAV, MP3, M4A, FLAC, OGG, WEBM</small></label>
+        <p id="filename"></p>
+        <button class="btn primary" type="button" id="uploadbtn" disabled>Generează documentul</button>
+      </div>
+    </div>
+    <p class="privacy"><b>●</b> Audio-ul, transcrierea și documentele rămân în <span id="home"></span> pe acest calculator.</p>
+  </div></div>
+</template>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s6)"];
+const MISSING = "nespecificat";
+let INFO = {}, current = null, data = null, tab = null, poll = null;
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3000); }
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch {} throw new Error(m); }
+  return r.headers.get("content-type")?.includes("json") ? r.json() : r;
+}
+const fmtDur = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : `${s} s`;
+const fmtDate = iso => { const d = new Date(iso); return d.toLocaleDateString("ro-RO", {day: "numeric", month: "short"}) + " " + d.toLocaleTimeString("ro-RO", {hour: "2-digit", minute: "2-digit"}); };
+const initials = n => n.replace(/^(prof|conf|lect|dr)\.\s*/i, "").split(/\s+/).filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+/* ---------- list ---------- */
+async function loadList() {
+  const list = await api("/api/meetings");
+  $("#items").innerHTML = list.length ? list.map(m => {
+    const tag = m.status === "ready" ? (m.template === "proces_verbal" ? "PV" : "Minută")
+      : m.status === "error" ? "Eroare" : m.status === "queued" ? "În așteptare" : "Se lucrează…";
+    const cls = m.status === "error" ? "err" : m.status === "ready" ? "" : "run";
+    return `<button class="item${current === m.id ? " on" : ""}" type="button" data-id="${m.id}"><span class="ic">${esc(initials(m.title) || "Ș")}</span>
+      <span><b>${esc(m.title)}</b><small>${fmtDate(m.created)}${m.duration ? " · " + fmtDur(m.duration) : ""}</small></span><span class="tag ${cls}">${tag}</span></button>`;
+  }).join("") : `<p class="empty">Nicio ședință încă. Apasă „+ Nouă”.</p>`;
+}
+$("#items").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) location.hash = "m/" + b.dataset.id; });
+$("#newbtn").addEventListener("click", () => location.hash = "new");
+document.addEventListener("click", e => { if (e.target.closest("[data-back]")) location.hash = ""; });
+
+/* ---------- new meeting ---------- */
+let recorder = null, chunks = [], recStart = 0, recTimer = null, audioCtx = null, picked = null;
+function showNew() {
+  current = null; loadList();
+  $("#main").innerHTML = $("#tpl-new").innerHTML;
+  $("#f-tpl").innerHTML = INFO.templates.map(t => `<option value="${t.name}">${esc(t.title)}</option>`).join("");
+  $("#home").textContent = INFO.home;
+  const drop = $("#drop");
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); pick(e.dataTransfer.files[0]); });
+  $("#file").addEventListener("change", e => pick(e.target.files[0]));
+  $("#uploadbtn").addEventListener("click", () => picked && submit(picked, picked.name));
+  $("#recbtn").addEventListener("click", () => recorder ? stopRec() : startRec());
+}
+function pick(f) { if (!f) return; picked = f; $("#filename").textContent = `${f.name} · ${(f.size / 1e6).toFixed(1)} MB`; $("#uploadbtn").disabled = false; }
+async function startRec() {
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch { toast("Nu am acces la microfon. Permite-l în browser."); return; }
+  const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "";
+  recorder = new MediaRecorder(stream, mime ? {mimeType: mime} : {});
+  chunks = []; recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+  recorder.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); audioCtx?.close(); audioCtx = null;
+    const type = recorder.mimeType || "audio/webm", ext = type.includes("mp4") ? "m4a" : "webm";
+    const name = `inregistrare_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.${ext}`;
+    recorder = null; submit(new Blob(chunks, {type}), name);
+  };
+  recorder.start(1000); recStart = Date.now();
+  $("#recbtn").innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
+  $("#recbtn").setAttribute("aria-label", "Oprește înregistrarea");
+  $("#rechint").textContent = "Se înregistrează. Apasă din nou ca să oprești.";
+  recTimer = setInterval(() => { const s = Math.floor((Date.now() - recStart) / 1000); const t = $("#rectime"); if (t) t.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500);
+  audioCtx = new AudioContext(); const an = audioCtx.createAnalyser(); an.fftSize = 512;
+  audioCtx.createMediaStreamSource(stream).connect(an); const buf = new Uint8Array(an.fftSize);
+  (function level() { if (!audioCtx) return; an.getByteTimeDomainData(buf); let p = 0; for (const v of buf) p = Math.max(p, Math.abs(v - 128));
+    const m = $("#recmeter"); if (m) m.style.width = Math.min(100, p / 1.28 * 1.6) + "%"; requestAnimationFrame(level); })();
+}
+function stopRec() { clearInterval(recTimer); recorder.stop(); $("#rechint").textContent = "Se trimite înregistrarea…"; }
+async function submit(blob, name) {
+  const fd = new FormData();
+  fd.append("file", blob, name); fd.append("title", $("#f-title").value); fd.append("template", $("#f-tpl").value);
+  fd.append("speakers", $("#f-spk").value || "0"); fd.append("prompt", $("#f-prompt").value);
+  $("#uploadbtn").disabled = true;
+  try { const m = await api("/api/meetings", {method: "POST", body: fd}); toast("Ședința a fost adăugată. Documentul se pregătește."); location.hash = "m/" + m.id; }
+  catch (e) { toast("Nu s-a putut încărca: " + e.message); $("#uploadbtn").disabled = false; }
+}
+
+/* ---------- meeting ---------- */
+async function showMeeting(id, wanted) {
+  clearTimeout(poll);
+  if (current !== id) { current = id; tab = null; }
+  try { data = await api("/api/meetings/" + id); } catch { location.hash = ""; return; }
+  loadList();
+  const ready = data.status === "ready";
+  tab = wanted || tab || (ready ? "document" : "progres");
+  if (!ready && tab === "document") tab = "progres";
+  const tabs = [!ready && ["progres", "Progres"], data.transcript && ["transcriere", "Transcriere"], ready && ["document", data.template_def.title]].filter(Boolean);
+  $("#main").innerHTML = `<div class="mhead"><div class="mrow"><button class="btn small back" type="button" data-back>← Ședințe</button>
+      <h1 contenteditable="true" spellcheck="false" id="mtitle">${esc(data.title)}</h1><span class="meta">${fmtDate(data.created)} · ${fmtDur(data.duration || 0)}</span>
+      <div class="acts">${ready ? `<a class="btn primary" href="/api/meetings/${id}/export.docx">Exportă .docx</a>` : ""}</div></div>
+    <nav class="tabs">${tabs.map(([k, l]) => `<a href="#m/${id}/${k}" class="${k === tab ? "on" : ""}">${esc(l)}</a>`).join("")}</nav></div>
+    <div class="pane" id="pane"></div>`;
+  $("#mtitle").addEventListener("blur", e => api(`/api/meetings/${id}/title`, {method: "PUT", headers: {"content-type": "application/json"}, body: JSON.stringify({title: e.target.textContent})}).then(loadList));
+  $("#mtitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+  ({progres: renderProgress, transcriere: renderTranscript, document: renderDocument})[tab]();
+  if (!ready && data.status !== "error") poll = setTimeout(() => showMeeting(id), 3000);
+}
+
+function renderProgress() {
+  const err = data.status === "error";
+  const since = data.started ? Math.round((Date.now() / 1000 - data.started) / 60) : 0;
+  $("#pane").innerHTML = `<div class="center"><div class="startcard">
+    <h2>${err ? "Procesarea s-a oprit" : data.status === "queued" ? "În așteptare" : "Se pregătește documentul"}</h2>
+    <p>${err ? "Poți încerca din nou cu altă înregistrare." : `Înregistrare de ${fmtDur(data.duration || 0)}${since ? ` · lucrează de ${since} min` : ""}. Poți închide pagina; procesarea continuă.`}</p>
+    <div class="proc">${data.stages.map((n, i) => `<div class="prow ${i < data.stage ? "done" : i === data.stage && !err && data.status === "processing" ? "run" : ""}"><span class="c"></span><span>${n}</span><small></small></div>`).join("")}</div>
+    ${err ? `<div class="errbox">${esc(data.error || "")}</div>` : ""}</div></div>`;
+}
+
+const label = s => (data.names || {})[s] || s;
+const speakerIdx = s => (data.speakers_found || []).indexOf(s);
+function renderTranscript() {
+  const spk = data.speakers_found || [];
+  $("#pane").innerHTML = `<div class="wrapdoc">
+    ${spk.length ? `<div class="spks"><span class="hint">Numește vorbitorii:</span>${spk.map((s, i) => `<span class="chip"><span class="avatar" style="background:${COLORS[i % COLORS.length]}">${esc(initials(label(s)))}</span><input data-spk="${esc(s)}" value="${esc((data.names || {})[s] || "")}" placeholder="${esc(s)}" aria-label="Nume pentru ${esc(s)}"></span>`).join("")}</div>` : ""}
+    <div class="tr" id="tr">${data.transcript.map((l, i) => `<div class="tl" id="l-${esc(l.ts)}" data-i="${i}">
+      <span class="avatar" style="background:${l.speaker ? COLORS[speakerIdx(l.speaker) % COLORS.length] : "var(--muted)"}">${l.speaker ? esc(initials(label(l.speaker))) : "?"}</span>
+      <div><div class="h"><b>${esc(l.speaker ? label(l.speaker) : "")}</b><time>${esc(l.ts)}</time></div><p>${esc(l.text)}</p></div></div>`).join("")}</div></div>`;
+  let t;
+  $("#pane").addEventListener("input", e => {
+    if (!e.target.dataset.spk) return;
+    data.names = {...(data.names || {}), [e.target.dataset.spk]: e.target.value};
+    clearTimeout(t); t = setTimeout(async () => {
+      await api(`/api/meetings/${current}/speakers`, {method: "PUT", headers: {"content-type": "application/json"}, body: JSON.stringify({names: data.names})});
+      document.querySelectorAll(".tl").forEach(el => { const l = data.transcript[el.dataset.i]; if (l.speaker) { el.querySelector(".h b").textContent = label(l.speaker); el.querySelector(".avatar").textContent = initials(label(l.speaker)); } });
+      e.target.previousElementSibling.textContent = initials(label(e.target.dataset.spk));
+      toast("Numele se aplică și în document și la export.");
+    }, 600);
+  });
+  if (location.hash.split("/")[3]) { const el = document.getElementById("l-" + location.hash.split("/")[3]); if (el) { el.classList.add("hl"); el.scrollIntoView({block: "center"}); } }
+}
+
+/* ---------- document editor ---------- */
+const named = s => { let out = String(s ?? ""); for (const [k, v] of Object.entries(data.names || {}).sort((a, b) => b[0].length - a[0].length)) if (v.trim()) out = out.replace(new RegExp(`\\b${k}\\b`, "g"), v.trim()); return out; };
+function ed(value, path) {
+  const v = named(value), miss = !v.trim() || v.trim().toLowerCase() === MISSING;
+  return `<span contenteditable="true" data-path="${path}" class="${miss ? "na" : ""}">${esc(miss ? MISSING : v)}</span>`;
+}
+const src = item => item && item._ts ? `<a class="src" href="#m/${current}/transcriere/${esc(item._ts)}" title="${esc(item._quote || "")}">[${esc(item._ts)}]</a>` : "";
+function renderDocument() {
+  const tpl = data.template_def, doc = data.document;
+  const texts = tpl.fields.filter(f => f.type === "text");
+  const short = texts.filter(f => (doc[f.key] || "").length < 120), long = texts.filter(f => !short.includes(f));
+  let h = `<h2>${esc(tpl.title)}</h2><div class="sub">Generat local · click pe text pentru a edita${data.edited ? " · editat" : ""}</div>`;
+  h += `<dl class="kv">${short.map(f => `<dt>${esc(f.label)}</dt><dd>${ed(doc[f.key], f.key)}</dd>`).join("")}</dl>`;
+  for (const f of tpl.fields) {
+    if (f.type === "text" && !long.includes(f)) continue;
+    h += `<h3>${esc(f.label)}</h3>`;
+    const v = doc[f.key];
+    if (f.type === "text") h += `<p>${ed(v, f.key)}</p>`;
+    else if (f.type === "list") {
+      h += `<ol>${(v || []).map((it, i) => `<li>${ed(typeof it === "string" ? it : it.text, `${f.key}.${i}${typeof it === "string" ? "" : ".text"}`)}${src(it)}<button class="del" type="button" data-del="${f.key}.${i}" aria-label="Șterge">×</button></li>`).join("")}</ol>`;
+      h += `<button class="btn small add" type="button" data-add="${f.key}">+ Adaugă</button>`;
+    } else {
+      const cols = Object.entries(f.columns);
+      h += `<div class="tblw"><table><thead><tr>${cols.map(([, l]) => `<th>${esc(l)}</th>`).join("")}<th></th></tr></thead><tbody>${(v || []).map((row, i) =>
+        `<tr>${cols.map(([k], j) => `<td>${ed(row[k], `${f.key}.${i}.${k}`)}${j === 0 ? src(row) : ""}</td>`).join("")}<td><button class="del" type="button" data-del="${f.key}.${i}" aria-label="Șterge rândul">×</button></td></tr>`).join("")}</tbody></table></div>`;
+      h += `<button class="btn small add" type="button" data-add="${f.key}">+ Adaugă rând</button>`;
+    }
+  }
+  if (tpl.signatures?.length) h += `<div class="sign">${tpl.signatures.map(s => `<div>${esc(s)}</div>`).join("")}</div>`;
+  const notes = [];
+  const missing = document.createElement("div"); missing.innerHTML = h;
+  const nMiss = missing.querySelectorAll(".na").length;
+  if (nMiss) notes.push(`${nMiss} ${nMiss === 1 ? "câmp nu a fost menționat" : "câmpuri nu au fost menționate"} în ședință și ${nMiss === 1 ? "este marcat" : "sunt marcate"} „nespecificat”.`);
+  if (data.check?.dropped) notes.push(`Verificarea a eliminat ${data.check.dropped} ${data.check.dropped === 1 ? "element care nu apărea" : "elemente care nu apăreau"} în transcriere.`);
+  h += notes.length ? `<div class="note">${notes.map(esc).join(" ")} Minutele [mm:ss] duc la locul din transcriere.</div>` : "";
+  $("#pane").innerHTML = `<div class="wrapdoc"><div class="page" id="page">${h}</div><span class="saved" id="saved"></span></div>`;
+  const page = $("#page");
+  page.addEventListener("focusin", e => { if (e.target.classList.contains("na")) { e.target.textContent = ""; e.target.classList.remove("na"); } });
+  page.addEventListener("focusout", e => { if (e.target.dataset.path && !e.target.textContent.trim()) { e.target.textContent = MISSING; e.target.classList.add("na"); } });
+  page.addEventListener("input", e => { if (e.target.dataset.path) { setPath(doc, e.target.dataset.path, e.target.textContent); save(); } });
+  page.addEventListener("click", e => {
+    const d = e.target.closest("[data-del]"), a = e.target.closest("[data-add]");
+    if (d) { const [k, i] = d.dataset.del.split("."); doc[k].splice(+i, 1); save(true); }
+    if (a) { const f = tpl.fields.find(x => x.key === a.dataset.add);
+      (doc[f.key] ||= []).push(f.type === "list" ? {text: ""} : Object.fromEntries(Object.keys(f.columns).map(k => [k, ""]))); save(true); }
+  });
+}
+function setPath(obj, path, value) { const ks = path.split("."); let o = obj; for (const k of ks.slice(0, -1)) o = o[k]; const last = ks.at(-1); o[last] = value; }
+let saveT;
+function save(rerender) {
+  clearTimeout(saveT); $("#saved").textContent = "Se salvează…";
+  saveT = setTimeout(async () => {
+    await api(`/api/meetings/${current}/document`, {method: "PUT", headers: {"content-type": "application/json"}, body: JSON.stringify({document: data.document})});
+    data.edited = true; $("#saved").textContent = "Salvat pe acest calculator.";
+    if (rerender) renderDocument();
+  }, rerender ? 0 : 700);
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash.slice(1), [a, id, t] = h.split("/");
+  $("#body").classList.toggle("showlist", !h);
+  if (a === "new") showNew();
+  else if (a === "m" && id) showMeeting(id, t);
+  else { current = null; loadList(); $("#main").innerHTML = `<div class="center"><div class="startcard"><h2>Procesul-verbal Local</h2><p>Înregistrează sau încarcă o ședință. Primești o minută sau un proces-verbal editabil, fără ca audio-ul să părăsească acest calculator.</p><button class="btn primary" type="button" onclick="location.hash='new'">+ Ședință nouă</button></div></div>`; }
+}
+window.addEventListener("hashchange", route);
+api("/api/info").then(i => { INFO = i; route(); });
+</script>
+</body>
+</html>
