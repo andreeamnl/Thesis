@@ -67,6 +67,9 @@ class Transcript:
                 self.words.append(w)
                 self.word_line.append(idx)
         self.stems = {_stem(w) for w in self.words}
+        # Numbers may be written as digits or words (the Moldovan model writes words): index both.
+        from .metrics import spell_numbers
+        self.stems |= {_stem(w) for l in self.lines for w in norm_words(spell_numbers(l["text"]))}
         self.stems |= {_stem(w) for s in self.speakers for w in norm_words(s)}
 
     def find_quote(self, quote: str):
@@ -96,11 +99,12 @@ class Transcript:
             (f"{l['speaker']}: " if l["speaker"] else "") + l["text"] for l in self.lines[lo:hi])
 
     def literal_ok(self, value: str) -> bool:
-        words = [w for w in norm_words(value) if w not in STOP and len(w) > 1]
-        if not words:
-            return True
-        found = sum(_stem(w) in self.stems for w in words)
-        return found / len(words) >= LITERAL_THRESHOLD
+        from .metrics import spell_numbers
+        for v in (value, spell_numbers(value)):  # "12 martie" may be spoken as "doisprezece martie"
+            words = [w for w in norm_words(v) if w not in STOP and len(w) > 1]
+            if not words or sum(_stem(w) in self.stems for w in words) / len(words) >= LITERAL_THRESHOLD:
+                return True
+        return False
 
 
 def _is_missing(v) -> bool:

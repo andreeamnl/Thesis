@@ -22,6 +22,13 @@ def resolve(model: str) -> str:
     return ALIASES.get(model, model)
 
 
+def capitalize(text: str) -> str:
+    """Sentence-case for models that write everything in lower case (the Moldovan fine-tune)."""
+    import re
+    text = text[:1].upper() + text[1:]
+    return re.sub(r"([.!?]\s+)(\w)", lambda m: m.group(1) + m.group(2).upper(), text)
+
+
 def build_prompt(extra=None, language="ro", model=DEFAULT_MODEL):
     """Default prompt (standard model only), plus optional domain terms/names from the user."""
     base = BASE_PROMPT if language == "ro" and resolve(model) == STANDARD else ""
@@ -41,7 +48,7 @@ def transcribe(audio, chunks, model=DEFAULT_MODEL, language="ro", initial_prompt
             condition_on_previous_text=False, verbose=None,
         )
         for seg in out["segments"]:
-            text = seg["text"].strip()
+            text = capitalize(seg["text"].strip())
             if text:
                 segments.append({"start": round(start + seg["start"], 2),
                                  "end": round(min(start + seg["end"], end), 2), "text": text})

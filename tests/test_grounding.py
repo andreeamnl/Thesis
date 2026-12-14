@@ -40,3 +40,14 @@ def test_ground_drops_unquoted_items_and_clears_unspoken_values():
     assert data["actiuni"][0]["termen"] == "nespecificat"       # "1 martie" never spoken
     assert data["actiuni"][0]["responsabil"] == "Maria"
     assert data["actiuni"][0]["_ts"] == "01:05"
+
+
+def test_numbers_as_digits_or_words():
+    tr = Transcript("[00:00] Vorbitor 1: Începem raportul de vineri, doisprezece martie.")
+    assert tr.literal_ok("12 martie")
+    assert not tr.literal_ok("15 martie")
+
+
+def test_capitalize_lowercase_asr():
+    from meetdoc.asr import capitalize
+    assert capitalize("bună ziua. sunt eu! da") == "Bună ziua. Sunt eu! Da"
