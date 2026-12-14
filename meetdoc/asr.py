@@ -1,20 +1,35 @@
 """Speech-to-text with mlx-whisper on Apple Silicon, one VAD chunk at a time."""
 import gc
+from pathlib import Path
 
 from .audio import SR
 
-DEFAULT_MODEL = "mlx-community/whisper-large-v3-turbo"
-# Asking for diacritics lowers WER on FLEURS ro test from 10.9% to 9.4% (results/asr_fleurs_test.md).
+STANDARD = "mlx-community/whisper-large-v3-turbo"
+# Whisper turbo fine-tuned on Moldovan Romanian by the Guguță project (FraPiz/whisper-large-v3-turbo-
+# moldovan-romanian), converted to MLX with scripts/mlx_whisper_convert.py. On unseen Moldovan
+# speakers it halves the error (40.4% -> 21.6% WER, results/asr_moldovan_v2_sample600.md); on
+# standard Romanian (FLEURS) it is slightly worse (12.2% vs 9.0%).
+MOLDOVAN = Path(__file__).resolve().parents[1] / "models" / "whisper-turbo-moldovan-mlx"
+ALIASES = {"standard": STANDARD, "moldovan": str(MOLDOVAN)}
+DEFAULT_MODEL = "moldovan" if (MOLDOVAN / "weights.safetensors").exists() else "standard"
+
+# Asking for diacritics lowers WER for the standard model on FLEURS (10.5% -> 9.0%), but raises it
+# on hard Moldovan audio (40% -> 50%) and does nothing for the fine-tuned model.
 BASE_PROMPT = "Transcriere în limba română, cu diacritice corecte: ă, â, î, ș, ț."
 
 
-def build_prompt(extra=None, language="ro"):
-    """Default prompt for Romanian, plus optional domain terms/names from the user."""
-    base = BASE_PROMPT if language == "ro" else ""
+def resolve(model: str) -> str:
+    return ALIASES.get(model, model)
+
+
+def build_prompt(extra=None, language="ro", model=DEFAULT_MODEL):
+    """Default prompt (standard model only), plus optional domain terms/names from the user."""
+    base = BASE_PROMPT if language == "ro" and resolve(model) == STANDARD else ""
     return " ".join(p for p in (base, extra) if p) or None
 
 
 def transcribe(audio, chunks, model=DEFAULT_MODEL, language="ro", initial_prompt=None):
+    model = resolve(model)
     import mlx.core as mx
     import mlx_whisper
 

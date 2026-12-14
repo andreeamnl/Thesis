@@ -10,3 +10,5 @@ MacBook Air M1, 8 GB, mlx-whisper, one clip at a time. RTF = processing time / a
 | turbo | whisper-large-v3-turbo | ro | no | 883 | 10.47 | 3.03 | 8.67 | 0.246 | 2.0 | 100.0 |
 | turbo-auto | whisper-large-v3-turbo | auto | no | 883 | 10.53 | 3.1 | 8.73 | 0.369 | 2.0 | 99.9 |
 | turbo-prompt | whisper-large-v3-turbo | ro | yes | 883 | 8.95 | 2.68 | 8.62 | 0.235 | 2.0 | 100.0 |
+| ft-moldovan | whisper-turbo-moldovan-mlx | ro | no | 883 | 12.24 | 4.07 | 11.98 | 3.076 | 2.0 | 100.0 |
+| ft-moldovan-prompt | whisper-turbo-moldovan-mlx | ro | yes | 883 | 12.41 | 4.15 | 12.15 | 0.348 | 2.0 | 100.0 |

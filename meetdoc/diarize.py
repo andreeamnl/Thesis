@@ -1,7 +1,12 @@
 """Speaker labels with pyannote community-1 (needs HF token + accepted model terms once)."""
 import gc
+import os
 
 import torch
+
+# pyannote.audio 4 sends usage telemetry (model, duration, speaker counts; no audio) to an
+# external server by default. Found by scripts/offline_check.py; switched off here.
+os.environ["PYANNOTE_METRICS_ENABLED"] = "false"
 
 from .audio import SR
 

@@ -6,10 +6,15 @@ before the next one loads.
 """
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
 from . import asr, llm
+
+# No usage reporting from the libraries we use (Hugging Face, pyannote, Gradio-style tooling).
+os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+os.environ["PYANNOTE_METRICS_ENABLED"] = "false"
 
 
 def _cached(path: Path, force: bool, fn):
@@ -50,7 +55,7 @@ def run(args):
         print(f"  {len(chunks)} speech chunks")
         return asr.transcribe(get_audio(), chunks, model=args.whisper,
                               language=args.language,
-                              initial_prompt=asr.build_prompt(args.prompt, args.language))
+                              initial_prompt=asr.build_prompt(args.prompt, args.language, args.whisper))
     segments = _cached(work / "transcript.json", args.force, do_asr)
 
     print("[2/4] Speaker labels")
@@ -97,7 +102,7 @@ def run(args):
     from .export import to_docx
     out = Path(args.out) if args.out else work / f"{audio_path.stem}_{tpl['name']}.docx"
     to_docx(tpl, data, out, transcript=None if args.no_transcript else text,
-            meta={"asr": args.whisper.split("/")[-1], "llm": args.llm})
+            meta={"asr": asr.resolve(args.whisper).split("/")[-1], "llm": args.llm})
     print(f"  saved {out}")
 
 
@@ -111,7 +116,8 @@ def main():
     p.add_argument("-o", "--out", help="output .docx (default: in the work folder)")
     p.add_argument("--workdir", default="runs")
     p.add_argument("--language", default="ro")
-    p.add_argument("--whisper", default=asr.DEFAULT_MODEL)
+    p.add_argument("--whisper", default=asr.DEFAULT_MODEL,
+                   help="moldovan (fine-tuned, default if installed), standard, or an MLX model path/repo")
     p.add_argument("--prompt", help="extra Whisper prompt: domain terms and names (added to the default diacritics prompt)")
     p.add_argument("--llm", default=llm.DEFAULT_MODEL, help="Ollama model name")
     p.add_argument("--ctx", type=int, default=8192, help="LLM context window (tokens)")
