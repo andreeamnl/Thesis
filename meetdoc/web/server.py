@@ -136,9 +136,12 @@ def index():
 
 @app.get("/api/info")
 def info():
-    return {"home": str(HOME), "templates": [{"name": t, "title": load_template(t)["title"]}
-                                             for t in list_templates()], "llm": SETTINGS["llm"],
-            "queue": jobs.qsize()}
+    templates = []
+    for t in list_templates():
+        tpl = load_template(t)
+        templates.append({"name": t, "title": tpl["title"], "fields": tpl["fields"],
+                          "signatures": tpl.get("signatures", [])})
+    return {"home": str(HOME), "templates": templates, "llm": SETTINGS["llm"], "queue": jobs.qsize()}
 
 
 @app.get("/api/meetings")
@@ -260,6 +263,18 @@ def export(mid: str, transcript: bool = True):
     safe = re.sub(r"[^\w-]+", "_", meta["title"]).strip("_") or "sedinta"
     return FileResponse(out, filename=f"{meta['created'][:10]}_{safe}.docx",
                         media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+
+@app.post("/api/meetings/{mid}/retry")
+def retry(mid: str):
+    d = mdir(mid)
+    meta = read_meta(d)
+    if meta["status"] != "error":
+        raise HTTPException(409, "not failed")
+    meta.update(status="queued", stage=0, error=None)
+    write_meta(d, meta)
+    jobs.put(mid)
+    return {"ok": True}
 
 
 @app.get("/api/meetings/{mid}/audio")
