@@ -68,7 +68,8 @@ def build_template(name: str, title: str, mapping: list[dict], docx_path) -> dic
             continue
         f = {k: v for k, v in x.items() if k != "label"}
         f["key"] = m["placeholder"]
-        f["label"] = m.get("label") or x["label"]
+        f["label"] = m.get("label") or (m["placeholder"].replace("_", " ").capitalize()
+                                        if m["extractor"] == "custom" else x["label"])
         if m["extractor"] == "custom":
             f["hint"] = m.get("hint") or f"ce s-a spus despre „{m['placeholder']}”"
         fields.append(f)

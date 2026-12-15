@@ -16,7 +16,10 @@ def load_template(name_or_path: str) -> dict:
     p = Path(name_or_path)
     if not p.exists():
         p = TEMPLATE_DIR / f"{name_or_path}.yaml"
-    return yaml.safe_load(p.read_text(encoding="utf-8"))
+    tpl = yaml.safe_load(p.read_text(encoding="utf-8"))
+    if "docx" not in tpl and (p.parent / "template.docx").exists():  # a user's own Word template
+        tpl["docx"] = str(p.parent / "template.docx")
+    return tpl
 
 
 def list_templates():
